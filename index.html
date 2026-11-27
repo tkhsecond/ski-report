@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Snow Report">
+<meta name="theme-color" content="#0f2a44">
+<title>Ikon Snow Report</title>
+<style>
+  :root {
+    --bg: #f4f7fa; --card: #ffffff; --ink: #14202b; --muted: #5d6b78; --line: #e2e8ee;
+    --accent: #1565c0; --deep: #0d3c78; --up: #1b7f3b; --down: #c0392b; --info: #6b5b00;
+    --open: #1b7f3b; --closed: #8a6d00; --head: #0f2a44;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d141b; --card: #16202a; --ink: #e8eef4; --muted: #93a3b2; --line: #26323e;
+      --accent: #6fb3ff; --deep: #a9d2ff; --up: #5fd38a; --down: #ff7b6b; --info: #e6c95a;
+      --open: #5fd38a; --closed: #e6c95a; --head: #0a1a2a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; }
+  header { background: var(--head); color: #fff; padding: calc(16px + env(safe-area-inset-top)) 16px 16px; }
+  header h1 { margin: 0; font-size: 20px; letter-spacing: .2px; }
+  header .meta { margin-top: 6px; font-size: 12.5px; color: #b9cde0; }
+  header .meta span { white-space: nowrap; }
+  main { max-width: 980px; margin: 0 auto; padding: 12px 12px 40px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 14px; margin: 12px 0; }
+  .headline { font-size: 15.5px; }
+  h2 { font-size: 16px; margin: 0 0 10px; }
+  .changes { list-style: none; margin: 0; padding: 0; }
+  .changes li { padding: 7px 0; border-top: 1px solid var(--line); display: flex; gap: 8px; }
+  .changes li:first-child { border-top: 0; }
+  .changes .ic { width: 20px; flex: none; text-align: center; font-weight: 700; }
+  .up .ic { color: var(--up); } .down .ic { color: var(--down); } .info .ic { color: var(--info); }
+  .changes b { font-weight: 600; }
+  .tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -14px; padding: 0 14px; }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; }
+  th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: .4px; color: var(--muted);
+       font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th.num, td.num { text-align: right; }
+  td { padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td.resort { font-weight: 600; }
+  td.resort a { color: inherit; text-decoration: none; }
+  .status { display: block; font-weight: 400; font-size: 12.5px; margin-top: 2px; }
+  .status.open { color: var(--open); } .status.closed { color: var(--closed); }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .big { font-weight: 700; color: var(--accent); }
+  .huge { font-weight: 800; color: var(--deep); background: color-mix(in srgb, var(--accent) 14%, transparent); border-radius: 5px; padding: 1px 5px; }
+  .sub { color: var(--muted); font-size: 12px; }
+  .notes { font-size: 13px; color: var(--muted); }
+  .notes ul { margin: 6px 0 0; padding-left: 18px; }
+  .err { color: var(--down); }
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 18px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>❄️ Ikon Snow Report</h1>
+  <div class="meta" id="meta">Loading…</div>
+</header>
+<main id="app"></main>
+<footer>Forecast amounts are summit snowfall in inches. Refreshes about 8:40 am, 2:40 pm and 8:40 pm ET.</footer>
+
+<script>
+const fmtIn = n => (n === null || n === undefined || n === "") ? "—" : `${n}"`;
+const cls = n => n >= 24 ? "huge" : n >= 12 ? "big" : "";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function ago(iso) {
+  const mins = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+  if (isNaN(mins)) return "";
+  if (mins < 60) return `${mins} min ago`;
+  const h = Math.round(mins / 60);
+  return h < 48 ? `${h} hr ago` : `${Math.round(h / 24)} days ago`;
+}
+
+function render(d) {
+  const updated = new Date(d.updated);
+  const when = updated.toLocaleString("en-US", { timeZone: "America/New_York", weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  document.getElementById("meta").innerHTML =
+    `<span>Updated ${esc(when)} ET (${ago(d.updated)})</span> · <span>Forecast issued ${esc(d.forecastIssued)}</span>`;
+
+  let html = `<section class="card headline">${esc(d.headline)}</section>`;
+
+  if (d.changes && d.changes.length) {
+    const icon = { up: "▲", down: "▼", info: "•" };
+    html += `<section class="card"><h2>Changes since last update</h2><ul class="changes">` +
+      d.changes.map(c => `<li class="${esc(c.dir)}"><span class="ic">${icon[c.dir] || "•"}</span><span><b>${esc(c.resort)}:</b> ${esc(c.text)}</span></li>`).join("") +
+      `</ul></section>`;
+  }
+
+  for (const r of d.regions) {
+    html += `<section class="card"><h2>${esc(r.name)}</h2><div class="tablewrap"><table>
+      <thead><tr><th>Resort</th><th>Season</th><th>Base</th>
+      <th class="num">Next 7 days<br><span class="sub">${esc(d.next7Label)}</span></th>
+      <th class="num">Days 8–16<br><span class="sub">${esc(d.d816Label)}</span></th>
+      <th class="num">Biggest day</th></tr></thead><tbody>`;
+    for (const x of r.resorts) {
+      html += `<tr>
+        <td class="resort"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>
+          <span class="status ${x.open ? "open" : "closed"}">${esc(x.status)}</span></td>
+        <td>${esc(x.season)}</td>
+        <td>${esc(x.base)}</td>
+        <td class="num"><span class="${cls(x.next7)}">${fmtIn(x.next7)}</span></td>
+        <td class="num"><span class="${cls(x.d816)}">${fmtIn(x.d816)}</span></td>
+        <td class="num">${x.bigIn ? `${fmtIn(x.bigIn)} <span class="sub">${esc(x.bigDay)}</span>` : "—"}</td>
+      </tr>`;
+    }
+    html += `</tbody></table></div></section>`;
+  }
+
+  html += `<section class="card notes"><b>Notes</b><ul>
+    <li>Forecasts are summit snowfall from snow-forecast.com's 16-day model; days 8–16 are low-confidence.</li>
+    <li>Season totals and base depths are each resort's own report. "~" marks an estimate.</li>
+    <li>Bold = 12"+; highlighted = 24"+. Tap a resort for its official report.</li>
+  </ul></section>`;
+
+  document.getElementById("app").innerHTML = html;
+}
+
+async function load() {
+  try {
+    const res = await fetch(`data.json?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error(res.status);
+    render(await res.json());
+  } catch (e) {
+    document.getElementById("meta").innerHTML = `<span class="err">Couldn't load the latest data. Pull to refresh.</span>`;
+  }
+}
+load();
+setInterval(() => { if (document.visibilityState === "visible") load(); }, 15 * 60 * 1000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") load(); });
+</script>
+</body>
+</html>
