@@ -1,14 +1,14 @@
 {
-  "updated": "2026-11-27T15:25:00-05:00",
+  "updated": "2026-11-27T15:35:00-05:00",
   "forecastIssued": "4–10 am MT / 6 am–12 pm ET Nov 27",
   "next7Label": "Nov 27 – Dec 3",
   "d816Label": "Dec 4 – Dec 12",
-  "headline": "Utah has the best skiing now on 21–38\" bases, and Snowbasin opened today, but the Dec 6–10 storm has shrunk to 3–12\". In Vermont, Killington is running 3 lifts, Jay Peak opens to the public Nov 28–29 (Jet Triple only), and Stratton has no opening date yet. The East's best snow chance is Dec 4–12, with 17–19\" forecast at Stratton and Jay Peak (8\" at Killington).",
+  "headline": "Utah has the best skiing now on 21–38\" bases, and Snowbasin opened today, but the Dec 6–10 storm has shrunk to 3–12\". In the East, Killington is running 3 lifts, Tremblant 4, Jay Peak opens to the public Nov 28–29 (Jet Triple only), and Stratton has no opening date yet. The East's best snow chance is Dec 4–12, with 17–19\" forecast at Stratton and Jay Peak (8–11\" at Killington and Tremblant).",
   "changes": [
     {
       "resort": "Stratton, Jay Peak",
       "dir": "info",
-      "text": "Added to the report (Tremblant, California and the Northwest removed)"
+      "text": "Added to the report (California and the Northwest removed)"
     },
     {
       "resort": "Jay Peak",
@@ -65,6 +65,18 @@
           "bigDay": "Dec 6",
           "bigIn": 6,
           "url": "https://jaypeakresort.com/skiing-riding/snow-report-maps/snow-report"
+        },
+        {
+          "name": "Tremblant",
+          "status": "Open – 4 of 15 lifts, 3 of 103 trails",
+          "open": true,
+          "season": "0\"",
+          "base": "~4\"",
+          "next7": 6,
+          "d816": 11,
+          "bigDay": "Dec 8",
+          "bigIn": 4,
+          "url": "https://www.tremblant.ca/mountain-village/mountain-report"
         }
       ]
     },
