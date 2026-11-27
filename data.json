@@ -1,0 +1,54 @@
+{
+  "updated": "2026-11-27T07:55:00-05:00",
+  "forecastIssued": "9 pm PT / 10 pm MT Nov 26; 12 am ET Nov 27",
+  "next7Label": "Nov 27 – Dec 3",
+  "d816Label": "Dec 4 – Dec 12",
+  "headline": "Utah has the best skiing right now on 30–38\" bases, and adds 14–19\" around Dec 6–10. The California storm for Nov 30 – Dec 1 was cut sharply overnight. Alpental and Crystal are the big-snow bets for the week of Dec 7.",
+  "changes": [
+    {"resort": "Palisades Tahoe", "dir": "down", "text": "Mon–Tue storm mostly fizzled (30\" → 5\" this week); next shot Dec 5–6"},
+    {"resort": "Sierra-at-Tahoe", "dir": "down", "text": "This week cut from 25\" to 5\""},
+    {"resort": "Mammoth / June", "dir": "down", "text": "Dec 1 storm cut roughly in half (≈29\" → 13\")"},
+    {"resort": "Utah (all six)", "dir": "up", "text": "New storm Dec 6–10: Dec 3–11 up from 2–3\" to 14–19\""},
+    {"resort": "Alpental", "dir": "up", "text": "Dec 3–11 up from 39\" to 50\"; ~18\" on Dec 9"},
+    {"resort": "Crystal Mountain", "dir": "info", "text": "Opening moved to Sat–Sun Nov 28–29 (Chinook Express only); now reports 20\" season, 4\" base"},
+    {"resort": "Snowbasin", "dir": "info", "text": "Opens today, top to bottom"}
+  ],
+  "regions": [
+    {
+      "name": "East",
+      "resorts": [
+        {"name": "Killington", "status": "Open – 2 of 19 lifts, advanced only", "open": true, "season": "5\"", "base": "~12–20\"", "next7": 6, "d816": 5, "bigDay": "Nov 30", "bigIn": 2, "url": "https://www.killington.com/the-mountain/conditions-weather/current-conditions-weather"},
+        {"name": "Tremblant", "status": "Open – 2 of 103 trails", "open": true, "season": "0\"", "base": "~4\"", "next7": 5, "d816": 6, "bigDay": "Dec 5", "bigIn": 4, "url": "https://www.tremblant.ca/mountain-village/mountain-report"}
+      ]
+    },
+    {
+      "name": "Utah",
+      "resorts": [
+        {"name": "Snowbird", "status": "Open", "open": true, "season": "80\"", "base": "38\"", "next7": 5, "d816": 15, "bigDay": "Dec 8", "bigIn": 6, "url": "https://www.snowbird.com/the-mountain/mountain-report/current-conditions-weather/"},
+        {"name": "Brighton", "status": "Open – 3 of 8 lifts", "open": true, "season": "77\"", "base": "30\"", "next7": 5, "d816": 17, "bigDay": "Dec 8", "bigIn": 7, "url": "https://www.brightonresort.com/conditions"},
+        {"name": "Alta", "status": "Open", "open": true, "season": "71\"", "base": "35\"", "next7": 5, "d816": 14, "bigDay": "Dec 8", "bigIn": 6, "url": "https://www.alta.com/weather"},
+        {"name": "Solitude", "status": "Open", "open": true, "season": "60\"", "base": "26\"", "next7": 5, "d816": 18, "bigDay": "Dec 8", "bigIn": 7, "url": "https://www.solitudemountain.com/mountain-and-village/conditions-and-maps"},
+        {"name": "Deer Valley", "status": "Opens Dec 5", "open": false, "season": "27\"", "base": "18\" (mid)", "next7": 5, "d816": 17, "bigDay": "Dec 8", "bigIn": 7, "url": "https://www.deervalley.com/explore-the-mountain/mountain-report"},
+        {"name": "Snowbasin", "status": "Opens Nov 27", "open": true, "season": "not reported", "base": "not reported", "next7": 6, "d816": 19, "bigDay": "Dec 8", "bigIn": 7, "url": "https://www.snowbasin.com/the-mountain/mountain-report/"}
+      ]
+    },
+    {
+      "name": "California",
+      "resorts": [
+        {"name": "Palisades Tahoe", "status": "Open", "open": true, "season": "71\"", "base": "28\"", "next7": 5, "d816": 11, "bigDay": "Dec 6", "bigIn": 7, "url": "https://www.palisadestahoe.com/mountain-information/mountain-report"},
+        {"name": "Mammoth", "status": "Open", "open": true, "season": "56\"", "base": "30\" / 42\" summit", "next7": 13, "d816": 5, "bigDay": "Dec 1", "bigIn": 7, "url": "https://www.mammothmountain.com/on-the-mountain/snowfall-history"},
+        {"name": "June Mountain", "status": "Opens Dec 19", "open": false, "season": "not reported", "base": "not reported", "next7": 13, "d816": 5, "bigDay": "Dec 1", "bigIn": 8, "url": "https://www.mammothmountain.com/on-the-mountain/snowfall-history"},
+        {"name": "Sierra-at-Tahoe", "status": "Open", "open": true, "season": "55\" summit", "base": "28\" / 33\" summit", "next7": 5, "d816": 6, "bigDay": "Dec 6", "bigIn": 4, "url": "https://www.sierraattahoe.com/weather-snow-report"}
+      ]
+    },
+    {
+      "name": "Oregon & Washington",
+      "resorts": [
+        {"name": "Mt. Bachelor", "status": "Opens Dec 4", "open": false, "season": "25\"", "base": "9\"", "next7": 6, "d816": 16, "bigDay": "Dec 9", "bigIn": 7, "url": "https://www.mtbachelor.com/the-mountain/mountain-report/"},
+        {"name": "Crystal Mountain", "status": "Opens Nov 28–29 (Chinook only)", "open": false, "season": "20\"", "base": "4\"", "next7": 13, "d816": 31, "bigDay": "Dec 9", "bigIn": 17, "url": "https://www.crystalmountainresort.com/the-mountain/mountain-report-and-webcams"},
+        {"name": "Alpental", "status": "Opens Dec 26", "open": false, "season": "6\"", "base": "2\"", "next7": 11, "d816": 48, "bigDay": "Dec 9", "bigIn": 18, "url": "https://www.summitatsnoqualmie.com/mountain-report"},
+        {"name": "Summit at Snoqualmie", "status": "Opens Dec 26", "open": false, "season": "7\"", "base": "2\"", "next7": 5, "d816": 8, "bigDay": "Nov 30", "bigIn": 4, "url": "https://www.summitatsnoqualmie.com/mountain-report"}
+      ]
+    }
+  ]
+}
