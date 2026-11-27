@@ -1,54 +1,24 @@
 {
-  "updated": "2026-11-27T14:50:00-05:00",
-  "forecastIssued": "3–9 am PT / 4–10 am MT / 6 am ET Nov 27",
+  "updated": "2026-11-27T15:25:00-05:00",
+  "forecastIssued": "4–10 am MT / 6 am–12 pm ET Nov 27",
   "next7Label": "Nov 27 – Dec 3",
   "d816Label": "Dec 4 – Dec 12",
-  "headline": "Utah still has the best skiing on 21–38\" bases, and Snowbasin opened today, but the Dec 6–10 storm has shrunk to 3–12\". Tahoe now looks best for new snow, with Palisades and Sierra-at-Tahoe getting about 9–11\" on Dec 7. In the Northwest, Crystal opens this weekend with about 20\" forecast this week, and Alpental's biggest day (about 16\") is Dec 11.",
+  "headline": "Utah has the best skiing now on 21–38\" bases, and Snowbasin opened today, but the Dec 6–10 storm has shrunk to 3–12\". In Vermont, Killington is running 3 lifts, Jay Peak opens to the public Nov 28–29 (Jet Triple only), and Stratton has no opening date yet. The East's best snow chance is Dec 4–12, with 17–19\" forecast at Stratton and Jay Peak (8\" at Killington).",
   "changes": [
+    {
+      "resort": "Stratton, Jay Peak",
+      "dir": "info",
+      "text": "Added to the report (Tremblant, California and the Northwest removed)"
+    },
+    {
+      "resort": "Jay Peak",
+      "dir": "info",
+      "text": "Opens to the public Sat–Sun Nov 28–29 (Jet Triple only), then daily from Dec 4"
+    },
     {
       "resort": "Utah (all six)",
       "dir": "down",
       "text": "Dec 6–10 storm shrank: Dec 4–12 now 3–12\" (was 14–19\")"
-    },
-    {
-      "resort": "Palisades Tahoe",
-      "dir": "up",
-      "text": "Dec 4–12 up from 11\" to 17\" (~11\" on Dec 7); reported base now 22\" (was 28\")"
-    },
-    {
-      "resort": "Sierra-at-Tahoe",
-      "dir": "up",
-      "text": "Dec 4–12 up from 6\" to 15\" (~9\" on Dec 7)"
-    },
-    {
-      "resort": "Mammoth / June",
-      "dir": "down",
-      "text": "This week cut from 13\" to 8\"; Nov 30 now the main day (~7\")"
-    },
-    {
-      "resort": "Crystal Mountain",
-      "dir": "up",
-      "text": "This week up from 13\" to 20\" ahead of the Nov 28–29 opening"
-    },
-    {
-      "resort": "Alpental",
-      "dir": "down",
-      "text": "Dec 4–12 down from 48\" to 38\"; biggest day now Dec 11 (~16\")"
-    },
-    {
-      "resort": "Mt. Bachelor",
-      "dir": "info",
-      "text": "This week up from 6\" to 10\"; Dec 4–12 down from 16\" to 11\""
-    },
-    {
-      "resort": "Summit at Snoqualmie",
-      "dir": "up",
-      "text": "Dec 4–12 up from 8\" to 13\""
-    },
-    {
-      "resort": "Tremblant",
-      "dir": "up",
-      "text": "Dec 4–12 up from 6\" to 11\""
     },
     {
       "resort": "Snowbasin",
@@ -73,16 +43,28 @@
           "url": "https://www.killington.com/the-mountain/conditions-weather/current-conditions-weather"
         },
         {
-          "name": "Tremblant",
-          "status": "Open – 4 of 15 lifts, 3 of 103 trails",
+          "name": "Stratton",
+          "status": "Closed – opening date TBD",
+          "open": false,
+          "season": "6\"",
+          "base": "0\"",
+          "next7": 4,
+          "d816": 17,
+          "bigDay": "Dec 12",
+          "bigIn": 6,
+          "url": "https://www.stratton.com/the-mountain/mountain-report"
+        },
+        {
+          "name": "Jay Peak",
+          "status": "Invite-only today; public Nov 28–29 (Jet Triple only)",
           "open": true,
-          "season": "0\"",
-          "base": "~4\"",
-          "next7": 6,
-          "d816": 11,
-          "bigDay": "Dec 8",
-          "bigIn": 4,
-          "url": "https://www.tremblant.ca/mountain-village/mountain-report"
+          "season": "not reported",
+          "base": "not reported",
+          "next7": 8,
+          "d816": 19,
+          "bigDay": "Dec 6",
+          "bigIn": 6,
+          "url": "https://jaypeakresort.com/skiing-riding/snow-report-maps/snow-report"
         }
       ]
     },
@@ -160,112 +142,6 @@
           "bigDay": "Dec 6",
           "bigIn": 6,
           "url": "https://www.snowbasin.com/the-mountain/mountain-report/"
-        }
-      ]
-    },
-    {
-      "name": "California",
-      "resorts": [
-        {
-          "name": "Palisades Tahoe",
-          "status": "Open – 17 lifts, 151 trails",
-          "open": true,
-          "season": "71\"",
-          "base": "22\"",
-          "next7": 7,
-          "d816": 17,
-          "bigDay": "Dec 7",
-          "bigIn": 11,
-          "url": "https://www.palisadestahoe.com/mountain-information/mountain-report"
-        },
-        {
-          "name": "Mammoth",
-          "status": "Open",
-          "open": true,
-          "season": "56\"",
-          "base": "30\" / 42\" summit",
-          "next7": 8,
-          "d816": 7,
-          "bigDay": "Nov 30",
-          "bigIn": 7,
-          "url": "https://www.mammothmountain.com/on-the-mountain/snowfall-history"
-        },
-        {
-          "name": "June Mountain",
-          "status": "Opens Dec 19",
-          "open": false,
-          "season": "not reported",
-          "base": "not reported",
-          "next7": 8,
-          "d816": 7,
-          "bigDay": "Nov 30",
-          "bigIn": 6,
-          "url": "https://www.mammothmountain.com/on-the-mountain/snowfall-history"
-        },
-        {
-          "name": "Sierra-at-Tahoe",
-          "status": "Open – 5 of 14 lifts, 29 of 50 runs",
-          "open": true,
-          "season": "55\" summit",
-          "base": "28\" / 33\" summit",
-          "next7": 6,
-          "d816": 15,
-          "bigDay": "Dec 7",
-          "bigIn": 9,
-          "url": "https://www.sierraattahoe.com/weather-snow-report"
-        }
-      ]
-    },
-    {
-      "name": "Oregon & Washington",
-      "resorts": [
-        {
-          "name": "Mt. Bachelor",
-          "status": "Opens Dec 4",
-          "open": false,
-          "season": "25\"",
-          "base": "9\"",
-          "next7": 10,
-          "d816": 11,
-          "bigDay": "Dec 7",
-          "bigIn": 6,
-          "url": "https://www.mtbachelor.com/the-mountain/mountain-report/"
-        },
-        {
-          "name": "Crystal Mountain",
-          "status": "Opens Nov 28–29 (Chinook only)",
-          "open": false,
-          "season": "20\"",
-          "base": "4\"",
-          "next7": 20,
-          "d816": 26,
-          "bigDay": "Dec 9",
-          "bigIn": 11,
-          "url": "https://www.crystalmountainresort.com/the-mountain/mountain-report-and-webcams"
-        },
-        {
-          "name": "Alpental",
-          "status": "Opens Dec 26",
-          "open": false,
-          "season": "6\"",
-          "base": "2\"",
-          "next7": 10,
-          "d816": 38,
-          "bigDay": "Dec 11",
-          "bigIn": 16,
-          "url": "https://www.summitatsnoqualmie.com/mountain-report"
-        },
-        {
-          "name": "Summit at Snoqualmie",
-          "status": "Opens Dec 26",
-          "open": false,
-          "season": "7\"",
-          "base": "2\"",
-          "next7": 4,
-          "d816": 13,
-          "bigDay": "Dec 11",
-          "bigIn": 4,
-          "url": "https://www.summitatsnoqualmie.com/mountain-report"
         }
       ]
     }
