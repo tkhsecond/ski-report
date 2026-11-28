@@ -1,31 +1,10 @@
 {
-  "updated": "2026-11-28T08:26:00-05:00",
+  "updated": "2026-11-28T08:45:00-05:00",
   "forecastIssued": "3–6 am local (6 am ET) Nov 28",
   "next7Label": "Nov 28 – Dec 4",
   "d816Label": "Dec 5 – Dec 13",
-  "headline": "The best skiing right now is at Palisades Tahoe (17 lifts, 153 trails) and Mammoth (130 trails on a 33\" base), with Utah's open resorts on 21–37\" bases. The big snow comes Dec 5–13: 37–38\" at Crystal and Alpental (13–14\" on Dec 8), 17–21\" across Utah (storms Dec 5–6 and Dec 12), and 8–11\" at the Tahoe and Mammoth resorts on Dec 5. Crystal opens today for a limited weekend on one lift, Mt. Bachelor opens Dec 4 and Deer Valley Dec 5.",
-  "changes": [
-    {
-      "resort": "Utah (all six)",
-      "dir": "up",
-      "text": "Dec 5–13 forecast jumped to 17–21\" (was 3–12\" for Dec 4–12), with storms Dec 5–6 and Dec 12"
-    },
-    {
-      "resort": "Crystal Mountain",
-      "dir": "info",
-      "text": "Opens today for a limited weekend, Nov 28–29 (Chinook Express only, 4 trails)"
-    },
-    {
-      "resort": "Killington",
-      "dir": "up",
-      "text": "Dec 5 storm appeared: 7\" that day, 12\" for Dec 5–13 (was 8\")"
-    },
-    {
-      "resort": "California, Oregon & Washington",
-      "dir": "info",
-      "text": "Back in the report; Stratton and Jay Peak removed"
-    }
-  ],
+  "headline": "The best skiing right now is at Palisades Tahoe (17 lifts, 153 trails) and Mammoth (130 trails on a 33\" base), with Utah's open resorts on 21–37\" bases and a few fresh inches this morning (3\" at Brighton, 2\" at Solitude, 2–4\" falling at Snowbird). The big snow comes Dec 5–13: 37–38\" at Crystal and Alpental (13–14\" on Dec 8), 17–21\" across Utah (storms Dec 5–6 and Dec 12), and 8–11\" at the Tahoe and Mammoth resorts on Dec 5. Crystal is open today and tomorrow on one lift, Mt. Bachelor opens Dec 4 and Deer Valley Dec 5.",
+  "changes": [],
   "regions": [
     {
       "name": "East",
@@ -194,7 +173,7 @@
           "status": "Opens Dec 4",
           "open": false,
           "season": "27\"",
-          "base": "not reported",
+          "base": "10\"",
           "next7": 7,
           "d816": 24,
           "bigDay": "Dec 12",
