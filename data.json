@@ -1,29 +1,39 @@
 {
   "updated": "2026-11-28T23:27:00-05:00",
-  "forecastIssued": "4–6 pm local (6 pm ET) Nov 28",
+  "forecastIssued": "3–6 pm local (6 pm ET) Nov 28",
   "next7Label": "Nov 28 – Dec 4",
   "d816Label": "Dec 5 – Dec 13",
-  "headline": "The best skiing right now is in Little Cottonwood: Snowbird picked up 4\" in the last 24 hours (37\" base, 84\" season) and Alta reports a 4\" storm on a 38\" base, with Brighton on 3\" fresh. The big snow comes Dec 5–13, when Utah's resorts are forecast 15–19\" (28\" at Snowbasin, 8\" of it on Dec 8) in storms around Dec 5–6, Dec 8–9 and Dec 12, while the next week brings only about 2\". The East stays thin: Killington's Dec 5 snow has turned to rain (6\" total Dec 5–13), Tremblant gets about 10\", and Deer Valley still opens Dec 5.",
+  "headline": "The best skiing right now is at Palisades Tahoe (17 lifts, 153 trails) and Mammoth (130 trails on a 33\" base), and Snowbird and Alta picked up 4\" today (37–38\" bases). The big snow is now in the Northwest Dec 5–13: 54\" at Alpental, 43\" at Crystal and 35\" at Mt. Bachelor, peaking Dec 9–11, while Palisades and Sierra-at-Tahoe get 14–15\" on Dec 5 and Utah stays quiet this week (1–2\") before 15–28\" Dec 5–13. Crystal runs one lift tomorrow and then closes Mon–Thu; Mt. Bachelor opens Dec 4 and Deer Valley Dec 5.",
   "changes": [
     {
-      "resort": "Killington",
-      "dir": "down",
-      "text": "Dec 5–13 forecast cut from 12\" to 6\"; the 7\" Dec 5 storm is now rain, biggest day now 4\" on Dec 10."
+      "resort": "Alpental, Crystal & Mt. Bachelor",
+      "dir": "up",
+      "text": "Dec 5–13 forecast jumped to 54\", 43\" and 35\" (was 38\", 37\" and 24\"); biggest days now Dec 9–11"
+    },
+    {
+      "resort": "Palisades Tahoe",
+      "dir": "up",
+      "text": "Dec 5 storm grew to 15\" (was 8\"); Sierra-at-Tahoe 14\" that day (was 11\")"
     },
     {
       "resort": "Utah (all six)",
       "dir": "down",
-      "text": "Next-7-day forecasts dropped from 4–5\" to 1–2\"; the snow now arrives from Dec 5."
+      "text": "Next 7 days dropped to 1–2\" (was 4–5\"); Dec 5–13 holds at 15–19\", Snowbasin up to 28\" (was 21\")"
     },
     {
-      "resort": "Snowbasin",
+      "resort": "Killington",
+      "dir": "down",
+      "text": "Dec 5 storm faded: Dec 5–13 now 6\" (was 12\"), biggest day 4\" on Dec 10"
+    },
+    {
+      "resort": "Mammoth & June Mountain",
+      "dir": "down",
+      "text": "Dec 5–13 down to 10–11\" (was 14–15\")"
+    },
+    {
+      "resort": "Snowbird & Alta",
       "dir": "up",
-      "text": "Dec 5–13 forecast up from 21\" to 28\", with 8\" on Dec 8."
-    },
-    {
-      "resort": "Snowbird",
-      "dir": "info",
-      "text": "4\" new in 24 hours; season total up from 80\" to 84\"."
+      "text": "4\" new today: Snowbird season 84\" (was 80\"), Alta 75\" with base up to 38\""
     }
   ],
   "regions": [
@@ -34,7 +44,7 @@
           "name": "Killington",
           "status": "Open – 3 of 19 lifts, 7 of 155 trails",
           "open": true,
-          "season": "5\"",
+          "season": "5\" (as of Nov 15)",
           "base": "~12–20\"",
           "next7": 2,
           "d816": 6,
@@ -61,7 +71,7 @@
       "resorts": [
         {
           "name": "Snowbird",
-          "status": "Open – 18 of 150 trails",
+          "status": "Open – 18 of 150 trails; Tram delayed by wind today",
           "open": true,
           "season": "84\"",
           "base": "37\"",
@@ -130,6 +140,112 @@
           "bigDay": "Dec 8",
           "bigIn": 8,
           "url": "https://www.snowbasin.com/the-mountain/mountain-report/"
+        }
+      ]
+    },
+    {
+      "name": "California",
+      "resorts": [
+        {
+          "name": "Palisades Tahoe",
+          "status": "Open – 17 of 39 lifts, 153 of 296 trails",
+          "open": true,
+          "season": "71\"",
+          "base": "22\"",
+          "next7": 13,
+          "d816": 22,
+          "bigDay": "Dec 5",
+          "bigIn": 15,
+          "url": "https://www.palisadestahoe.com/mountain-information/mountain-report"
+        },
+        {
+          "name": "Mammoth",
+          "status": "Open – 130 of 181 trails",
+          "open": true,
+          "season": "56\"",
+          "base": "33\"",
+          "next7": 3,
+          "d816": 10,
+          "bigDay": "Dec 5",
+          "bigIn": 5,
+          "url": "https://www.mammothmountain.com/on-the-mountain/snowfall-history"
+        },
+        {
+          "name": "June Mountain",
+          "status": "Opens Dec 19",
+          "open": false,
+          "season": "26\"",
+          "base": "0\"",
+          "next7": 3,
+          "d816": 11,
+          "bigDay": "Dec 5",
+          "bigIn": 6,
+          "url": "https://www.junemountain.com/mountain-information/mountain-report"
+        },
+        {
+          "name": "Sierra-at-Tahoe",
+          "status": "Open – 5 of 14 lifts, 29 of 50 runs",
+          "open": true,
+          "season": "55\"",
+          "base": "28–33\"",
+          "next7": 9,
+          "d816": 21,
+          "bigDay": "Dec 5",
+          "bigIn": 14,
+          "url": "https://www.sierraattahoe.com/weather-snow-report"
+        }
+      ]
+    },
+    {
+      "name": "Oregon & Washington",
+      "resorts": [
+        {
+          "name": "Mt. Bachelor",
+          "status": "Opens Dec 4",
+          "open": false,
+          "season": "27\"",
+          "base": "6\"",
+          "next7": 5,
+          "d816": 35,
+          "bigDay": "Dec 11",
+          "bigIn": 10,
+          "url": "https://www.mtbachelor.com/the-mountain/mountain-report/"
+        },
+        {
+          "name": "Crystal Mountain",
+          "status": "Open Sat–Sun – Chinook Express only, 4 of 85 trails; closed Mon–Thu",
+          "open": true,
+          "season": "24\"",
+          "base": "4–8\"",
+          "next7": 10,
+          "d816": 43,
+          "bigDay": "Dec 9",
+          "bigIn": 13,
+          "url": "https://www.crystalmountainresort.com/the-mountain/mountain-report-and-webcams"
+        },
+        {
+          "name": "Alpental",
+          "status": "Closed – opening date TBD",
+          "open": false,
+          "season": "6\"",
+          "base": "0\"",
+          "next7": 13,
+          "d816": 54,
+          "bigDay": "Dec 9",
+          "bigIn": 12,
+          "url": "https://www.summitatsnoqualmie.com/mountain-report"
+        },
+        {
+          "name": "Summit at Snoqualmie",
+          "status": "Closed – opening date TBD",
+          "open": false,
+          "season": "7\"",
+          "base": "0\"",
+          "next7": 4,
+          "d816": 12,
+          "bigDay": "Dec 11",
+          "bigIn": 5,
+          "url": "https://www.summitatsnoqualmie.com/mountain-report"
         }
       ]
     }
