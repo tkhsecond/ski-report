@@ -8,7 +8,7 @@
 import fs from "node:fs/promises";
 
 const OUT = process.env.OUT_FILE || "openmeteo.json";
-const TZ = "America/New_York";
+const TZ = "auto";            // each resort's own local time, so days split at local midnight
 const BIG_IN = 6;            // "big storm" threshold for days 8–15, inches
 const HISTORY_KEEP = 16;     // past runs kept for the 24-hour comparison
 // Open-Meteo reports ECMWF snowfall at a fixed 7:1 snow-to-liquid ratio, which is too low
@@ -83,14 +83,15 @@ async function main() {
   })));
   if (forecast.length !== RESORTS.length || ensemble.length !== RESORTS.length) throw new Error("Unexpected number of locations returned");
 
-  const dates = forecast[0].daily.time;           // local ET dates, day 1 = today
+  const dates = forecast[0].daily.time;           // East dates, used for the column labels
   const results = RESORTS.map((r, i) => {
     const d = forecast[i].daily, u = forecast[i].daily_units;
+    const dts = d.time;                            // this resort's local dates, day 1 = today
     const series = m => d[`snowfall_sum_${m}`].map(v => toIn(v, u[`snowfall_sum_${m}`]));
     const nbm = series("ncep_nbm_conus"), gfs = series("gfs_seamless"), ec = series("ecmwf_ifs025");
     // Days 1–7: NBM, falling back to GFS for any day NBM doesn't cover.
-    const primary = dates.slice(0, 7).map((_, k) => nbm[k] ?? gfs[k] ?? null);
-    const usedFallback = dates.slice(0, 7).some((_, k) => nbm[k] == null);
+    const primary = dts.slice(0, 7).map((_, k) => nbm[k] ?? gfs[k] ?? null);
+    const usedFallback = dts.slice(0, 7).some((_, k) => nbm[k] == null);
     let big = 0;
     for (let k = 1; k < 7; k++) if ((primary[k] ?? 0) > (primary[big] ?? 0)) big = k;
 
@@ -98,7 +99,7 @@ async function main() {
     const e = ensemble[i].daily, eu = ensemble[i].daily_units;
     const scale = SNOW_RATIO[r.region] / 7;
     const ensDates = e.time;
-    let iStart = ensDates.indexOf(dates[7]);
+    let iStart = ensDates.indexOf(dts[7]);
     if (iStart < 0) iStart = 7;
     const memberKeys = Object.keys(e).filter(k => k === "snowfall_sum" || /^snowfall_sum_member\d+$/.test(k));
     const totals = memberKeys
@@ -116,14 +117,14 @@ async function main() {
         gfsShort: r0(sum(gfs.slice(0, 3))), gfsMedium: r0(sum(gfs.slice(3, 7))),
         ecShort: r0(sum(ec.slice(0, 3))), ecMedium: r0(sum(ec.slice(3, 7))),
       },
-      bigDay: primary[big] >= 0.5 ? fmtDow(dates[big]) : null,
+      bigDay: primary[big] >= 0.5 ? fmtDow(dts[big]) : null,
       bigIn: primary[big] >= 0.5 ? r0(primary[big]) : null,
       long: totals.length ? {
         p10: r0(pct(totals, 0.1)), p50: r0(pct(totals, 0.5)), p90: r0(pct(totals, 0.9)),
         chanceBig: Math.round(100 * totals.filter(t => t >= BIG_IN).length / totals.length),
         members: totals.length, end: longEnd,
       } : null,
-      daily: dates.slice(0, 7).map((dt, k) => ({ date: dt, in: r1(primary[k]) })),
+      daily: dts.slice(0, 7).map((dt, k) => ({ date: dt, in: r1(primary[k]) })),
       source7: usedFallback ? "NBM + GFS" : "NBM",
     };
   });
