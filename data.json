@@ -1,53 +1,17 @@
 {
-  "updated": "2026-12-01T09:50:00-05:00",
+  "updated": "2026-12-01T10:00:00-05:00",
   "forecastIssued": "4 am MT Dec 1 (Utah), 6 am ET Dec 1 (East)",
   "next7Label": "Dec 1 – Dec 7",
   "d816Label": "Dec 8 – Dec 16",
-  "headline": "Utah still has the best skiing: Snowbird (39\" base, 23 trails), Alta (38\" base) and Brighton (30\" base, 33 trails) are all open. A bigger storm is now due Dec 3–5, with about 8\" on Dec 4 and 11–13\" for the week at Alta, Snowbird, Brighton and Solitude, just before Deer Valley opens Dec 5; the Dec 7–11 follow-up has mostly dropped out, leaving only 3–4\" for Dec 8–16. In the East, Killington and Tremblant stay thin at 3–4\" this week and are leaning on snowmaking.",
-  "changes": [
-    {
-      "resort": "Solitude",
-      "dir": "up",
-      "text": "Next 7 days up to 13\" (was 7\"); biggest day now Dec 4 at 8\" (was Dec 11, 5\"). Days 8–16 down to 3\" (was 14\")."
-    },
-    {
-      "resort": "Snowbird",
-      "dir": "up",
-      "text": "Next 7 days up to 13\" (was 8\"), with Dec 4 now 8\" (was 5\"). Days 8–16 down to 3\" (was 11\")."
-    },
-    {
-      "resort": "Alta",
-      "dir": "up",
-      "text": "Next 7 days up to 13\" (was 8\"), with Dec 4 now 8\" (was 5\"). Days 8–16 down to 3\" (was 10\")."
-    },
-    {
-      "resort": "Deer Valley",
-      "dir": "up",
-      "text": "Next 7 days up to 11\" (was 6\"), with 7\" on Dec 4, the day before opening. Days 8–16 down to 3\" (was 11\")."
-    },
-    {
-      "resort": "Brighton",
-      "dir": "up",
-      "text": "Next 7 days up to 12\" (was 8\"), with Dec 4 now 8\" (was 6\"). Days 8–16 down to 3\" (was 12\")."
-    },
-    {
-      "resort": "Snowbasin",
-      "dir": "down",
-      "text": "Dec 7–11 storm mostly gone: days 8–16 down to 4\" (was 17\"). Next 7 days 8\" (was 6\"), biggest day Dec 5 (4\")."
-    },
-    {
-      "resort": "Tremblant",
-      "dir": "down",
-      "text": "Days 8–16 down to 2\" (was 4\"); next 7 days 3\" with the most on Dec 7 (3\")."
-    }
-  ],
+  "headline": "Utah still has the best skiing: Snowbird (39\" base, 23 trails), Alta (38\" base) and Brighton (30\" base, 33 trails) are open, with 1–3\" of new snow in the last 24 hours. The storm is still on track for Dec 3–5, with about 8\" on Dec 4 and 11–13\" for the week at Alta, Snowbird, Brighton, Solitude and Deer Valley, just before Deer Valley opens Dec 5. In the East, Killington and Tremblant stay thin at 3–4\" this week; Killington is down to one lift this morning while the North Ridge Quad is on mechanical hold.",
+  "changes": [],
   "regions": [
     {
       "name": "East",
       "resorts": [
         {
           "name": "Killington",
-          "status": "Open – 3 of 19 lifts scheduled, 8 of 155 trails",
+          "status": "Open – 1 of 19 lifts (North Ridge Quad on mechanical hold), 8 of 155 trails",
           "open": true,
           "season": "10\"",
           "base": "~12–20\"",
@@ -76,7 +40,7 @@
       "resorts": [
         {
           "name": "Snowbird",
-          "status": "Open – 5 of 14 lifts, 23 of 150 trails",
+          "status": "Open – 5 of 14 lifts scheduled, 23 of 150 trails",
           "open": true,
           "season": "85\"",
           "base": "39\"",
@@ -88,7 +52,7 @@
         },
         {
           "name": "Brighton",
-          "status": "Open – 4 of 8 lifts, 33 of 76 trails",
+          "status": "Open – 3 of 8 lifts scheduled, 33 of 76 trails",
           "open": true,
           "season": "85\"",
           "base": "30\"",
