@@ -4,6 +4,8 @@
 // Days 1–7: NOAA National Blend of Models (NBM), which has realistic snow ratios.
 //           GFS and ECMWF are shown alongside as a check on model agreement.
 // Days 8–15: ECMWF 51-member ensemble (median, 10th–90th percentile, chance of a big total).
+// Temperatures: for each window, the coldest low at the summit and the warmest high at the base
+//           (NBM for days 1–7, the ensemble's middle estimate for days 8–15), in °F.
 
 import fs from "node:fs/promises";
 
@@ -15,15 +17,16 @@ const HISTORY_KEEP = 16;     // past runs kept for the 24-hour comparison
 // for mountain snow. Ensemble totals are rescaled to these ratios (adjustable).
 const SNOW_RATIO = { East: 10, Utah: 12 };
 
-const RESORTS = [
-  { region: "East", name: "Killington", lat: 43.62, lon: -72.81, elev: 1293, url: "https://www.killington.com/the-mountain/conditions-weather/current-conditions-weather" },
-  { region: "East", name: "Tremblant", lat: 46.21, lon: -74.58, elev: 875, url: "https://www.tremblant.ca/mountain-village/mountain-report" },
-  { region: "Utah", name: "Snowbird", lat: 40.58, lon: -111.65, elev: 3352, url: "https://www.snowbird.com/the-mountain/mountain-report/current-conditions-weather/" },
-  { region: "Utah", name: "Brighton", lat: 40.60, lon: -111.58, elev: 3200, url: "https://www.brightonresort.com/conditions" },
-  { region: "Utah", name: "Alta", lat: 40.58, lon: -111.64, elev: 3373, url: "https://www.alta.com/weather" },
-  { region: "Utah", name: "Solitude", lat: 40.63, lon: -111.59, elev: 3058, url: "https://www.solitudemountain.com/mountain-and-village/conditions-and-maps" },
-  { region: "Utah", name: "Deer Valley", lat: 40.64, lon: -111.48, elev: 2917, url: "https://www.deervalley.com/explore-the-mountain/mountain-report" },
-  { region: "Utah", name: "Snowbasin", lat: 41.21, lon: -111.85, elev: 2838, url: "https://www.snowbasin.com/the-mountain/mountain-report/" },
+const RESORTS = [  // elev = summit, base = base area (metres, from snow-forecast.com)
+  { region: "East", name: "Killington", lat: 43.62, lon: -72.81, elev: 1293, base: 329, url: "https://www.killington.com/the-mountain/conditions-weather/current-conditions-weather" },
+  { region: "East", name: "Tremblant", lat: 46.21, lon: -74.58, elev: 875, base: 230, url: "https://www.tremblant.ca/mountain-village/mountain-report" },
+  { region: "Utah", name: "Snowbird", lat: 40.58, lon: -111.65, elev: 3352, base: 2364, url: "https://www.snowbird.com/the-mountain/mountain-report/current-conditions-weather/" },
+  { region: "Utah", name: "Brighton", lat: 40.60, lon: -111.58, elev: 3200, base: 2668, url: "https://www.brightonresort.com/conditions" },
+  { region: "Utah", name: "Alta", lat: 40.58, lon: -111.64, elev: 3373, base: 2600, url: "https://www.alta.com/weather" },
+  { region: "Utah", name: "Solitude", lat: 40.63, lon: -111.59, elev: 3058, base: 2434, url: "https://www.solitudemountain.com/mountain-and-village/conditions-and-maps" },
+  { region: "Utah", name: "Deer Valley", lat: 40.64, lon: -111.48, elev: 2917, base: 2002, url: "https://www.deervalley.com/explore-the-mountain/mountain-report" },
+  { region: "Utah", name: "Park City", lat: 40.64, lon: -111.50, elev: 3047, base: 2102, url: "https://www.parkcitymountain.com/the-mountain/mountain-conditions/weather-report.aspx" },
+  { region: "Utah", name: "Snowbasin", lat: 41.21, lon: -111.85, elev: 2838, base: 1935, url: "https://www.snowbasin.com/the-mountain/mountain-report/" },
 ];
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -47,6 +50,15 @@ const coords = () => ({
   longitude: RESORTS.map(r => r.lon).join(","),
   elevation: RESORTS.map(r => r.elev).join(","),
 });
+// Every resort twice: summit first, then base (for temperatures).
+const coords2 = () => {
+  const both = [...RESORTS, ...RESORTS];
+  return {
+    latitude: both.map(r => r.lat).join(","),
+    longitude: both.map(r => r.lon).join(","),
+    elevation: [...RESORTS.map(r => r.elev), ...RESORTS.map(r => r.base)].join(","),
+  };
+};
 const qs = o => new URLSearchParams(o).toString();
 const asArray = j => (Array.isArray(j) ? j : [j]);
 const toIn = (v, unit) => (v == null ? null : unit === "cm" ? v / 2.54 : unit === "mm" ? v / 25.4 : v);
@@ -81,7 +93,17 @@ async function main() {
     ...coords(), daily: "snowfall_sum", models: "ecmwf_ifs025",
     forecast_days: 15, timezone: TZ, precipitation_unit: "inch",
   })));
-  if (forecast.length !== RESORTS.length || ensemble.length !== RESORTS.length) throw new Error("Unexpected number of locations returned");
+  const temps = asArray(await getJSON("https://api.open-meteo.com/v1/forecast?" + qs({
+    ...coords2(), daily: "temperature_2m_max,temperature_2m_min", models: "ncep_nbm_conus,gfs_seamless",
+    forecast_days: 16, timezone: TZ, temperature_unit: "fahrenheit",
+  })));
+  const ensTemps = asArray(await getJSON("https://ensemble-api.open-meteo.com/v1/ensemble?" + qs({
+    ...coords2(), daily: "temperature_2m_max,temperature_2m_min", models: "ecmwf_ifs025",
+    forecast_days: 15, timezone: TZ, temperature_unit: "fahrenheit",
+  })));
+  const N = RESORTS.length;
+  if (forecast.length !== N || ensemble.length !== N || temps.length !== 2 * N || ensTemps.length !== 2 * N)
+    throw new Error("Unexpected number of locations returned");
 
   const dates = forecast[0].daily.time;           // East dates, used for the column labels
   const results = RESORTS.map((r, i) => {
@@ -108,6 +130,22 @@ async function main() {
       .map(a => sum(a) * scale);
     const longEnd = ensDates[ensDates.length - 1];
 
+    // Temperatures: coldest summit low to warmest base high in each window.
+    const top = temps[i].daily, bot = temps[i + N].daily;
+    const tSeries = (dd, v) => dd[`${v}_ncep_nbm_conus`].map((x, k) => x ?? dd[`${v}_gfs_seamless`][k] ?? null);
+    const tLow = tSeries(top, "temperature_2m_min"), tHigh = tSeries(bot, "temperature_2m_max");
+    const tRange = (a, b) => {
+      const lo = tLow.slice(a, b).filter(v => v != null), hi = tHigh.slice(a, b).filter(v => v != null);
+      return lo.length && hi.length ? { lo: Math.round(Math.min(...lo)), hi: Math.round(Math.max(...hi)) } : null;
+    };
+    const et = ensTemps[i].daily, eb = ensTemps[i + N].daily;
+    let tStart = et.time.indexOf(dts[7]);
+    if (tStart < 0) tStart = 7;
+    const memberSeries = (dd, v) => Object.keys(dd).filter(k => k === v || new RegExp(`^${v}_member\\d+$`).test(k)).map(k => dd[k].slice(tStart).filter(x => x != null));
+    const lows = memberSeries(et, "temperature_2m_min").filter(a => a.length).map(a => Math.min(...a));
+    const highs = memberSeries(eb, "temperature_2m_max").filter(a => a.length).map(a => Math.max(...a));
+    const longTemps = lows.length && highs.length ? { lo: Math.round(pct(lows, 0.5)), hi: Math.round(pct(highs, 0.5)) } : null;
+
     return {
       region: r.region, name: r.name, url: r.url, elevM: r.elev,
       short: r0(sum(primary.slice(0, 3))),
@@ -126,6 +164,7 @@ async function main() {
       } : null,
       daily: dts.slice(0, 7).map((dt, k) => ({ date: dt, in: r1(primary[k]) })),
       source7: usedFallback ? "NBM + GFS" : "NBM",
+      temps: { short: tRange(0, 3), medium: tRange(3, 7), week: tRange(0, 7), long: longTemps },
     };
   });
 
@@ -167,7 +206,8 @@ async function main() {
   const s = [];
   if (top.next7 >= 1) {
     s.push(`Most snow in the next 7 days: ${top.name} with about ${r0(top.next7)}"` +
-      (top.bigDay ? `, biggest day ${top.bigDay} (${top.bigIn}").` : "."));
+      (top.bigDay ? `, biggest day ${top.bigDay} (${top.bigIn}").` : ".") +
+      (top.temps.week ? ` Temperatures there run ${top.temps.week.lo}°F at the summit to ${top.temps.week.hi}°F at the base.` : ""));
     const m7 = [top.short + top.medium, top.check.gfsShort + top.check.gfsMedium, top.check.ecShort + top.check.ecMedium];
     if (Math.max(...m7) >= 6 && Math.max(...m7) >= 2 * Math.max(1, Math.min(...m7)))
       s.push(`Models disagree on the size there: NBM ${m7[0]}", GFS ${m7[1]}", ECMWF ${m7[2]}".`);
@@ -203,7 +243,8 @@ async function main() {
   };
   await fs.writeFile(OUT, JSON.stringify(out, null, 2) + "\n");
   console.log(out.headline);
-  for (const x of results) console.log(`${x.name.padEnd(12)} d1-3 ${x.short}"  d4-7 ${x.medium}"  d8-15 ${x.long?.p50}" (${x.long?.p10}-${x.long?.p90}, ${x.long?.chanceBig}%)  ${x.source7}`);
+  const tr = t => (t ? `${t.lo}–${t.hi}°F` : "—");
+  for (const x of results) console.log(`${x.name.padEnd(12)} d1-3 ${x.short}" ${tr(x.temps.short)}  d4-7 ${x.medium}" ${tr(x.temps.medium)}  d8-15 ${x.long?.p50}" (${x.long?.p10}-${x.long?.p90}, ${x.long?.chanceBig}%) ${tr(x.temps.long)}  ${x.source7}`);
 }
 
 main().catch(e => { console.error(e); process.exit(1); });
