@@ -1,19 +1,39 @@
 {
-  "updated": "2026-11-30T14:50:00-05:00",
-  "forecastIssued": "10 am MT Nov 30 (Utah), 12 pm ET Nov 30 (East)",
+  "updated": "2026-11-30T22:15:00-05:00",
+  "forecastIssued": "4 pm MT Nov 30 (Utah), 6 pm ET Nov 30 (East)",
   "next7Label": "Nov 30 – Dec 6",
   "d816Label": "Dec 7 – Dec 15",
-  "headline": "Utah still has the best skiing: Snowbird (38\" base, 23 trails), Brighton (30\" base, 33 trails) and Alta (36\" base) are all open. Utah's next snow arrives Dec 3–6, about 6\" for the week with the biggest day Dec 4, just before Deer Valley opens Dec 5, followed by another round around Dec 11 (3–4\"). In the East, the Dec 9–10 storm for Killington has dropped out of the forecast, leaving Killington and Tremblant with only 1–3\" this week and about 4\" after.",
+  "headline": "Utah still has the best skiing: Snowbird (38\" base, 23 trails), Brighton (30\" base, 33 trails) and Alta (37\" base) are all open. Utah's outlook has grown: a storm Dec 3–5 peaks Dec 4 (about 5–6\" that day at Snowbird, Alta and Brighton) just before Deer Valley opens Dec 5, then more snow Dec 7–11 adds roughly 10–17\" across days 8–16. In the East, Killington and Tremblant stay thin, with only 2–3\" this week and the most on Dec 7.",
   "changes": [
     {
-      "resort": "Killington",
-      "dir": "down",
-      "text": "Dec 9–10 storm gone: days 8–16 down to 4\" (was 15\"), biggest day now Dec 11 (2\")."
+      "resort": "Snowbasin",
+      "dir": "up",
+      "text": "Days 8–16 up to 17\" (was 9\"), with a stormy Dec 7–11 stretch peaking Dec 11 (4\")."
+    },
+    {
+      "resort": "Brighton",
+      "dir": "up",
+      "text": "Days 8–16 up to 12\" (was 6\"); next 7 days 8\" (was 6\") with Dec 4 now 6\" (was 3\")."
     },
     {
       "resort": "Solitude",
       "dir": "up",
-      "text": "Days 8–16 up to 9\" (was 6\") with a new Dec 11 snow day (4\"); next 7 days 6\" (was 5\")."
+      "text": "Days 8–16 up to 14\" (was 9\"); biggest day still Dec 11, now 5\" (was 4\")."
+    },
+    {
+      "resort": "Snowbird",
+      "dir": "up",
+      "text": "Days 8–16 up to 11\" (was 6\"); next 7 days 8\" (was 6\") with Dec 4 now 5\" (was 3\")."
+    },
+    {
+      "resort": "Alta",
+      "dir": "up",
+      "text": "Days 8–16 up to 10\" (was 6\"); Dec 4 now 5\" (was 3\"). Base up to 37\"."
+    },
+    {
+      "resort": "Killington",
+      "dir": "up",
+      "text": "Next 7 days up to 3\" (was 1\"), snow Dec 4–7 with the biggest day Dec 7 (2\"); a third lift is now running."
     }
   ],
   "regions": [
@@ -22,13 +42,13 @@
       "resorts": [
         {
           "name": "Killington",
-          "status": "Open – 2 of 19 lifts, 8 of 155 trails",
+          "status": "Open – 3 of 19 lifts, 8 of 155 trails",
           "open": true,
           "season": "10\"",
           "base": "~12–20\"",
-          "next7": 1,
-          "d816": 4,
-          "bigDay": "Dec 11",
+          "next7": 3,
+          "d816": 3,
+          "bigDay": "Dec 7",
           "bigIn": 2,
           "url": "https://www.killington.com/the-mountain/conditions-weather/current-conditions-weather"
         },
@@ -38,7 +58,7 @@
           "open": true,
           "season": "2\"",
           "base": "~12\"",
-          "next7": 3,
+          "next7": 2,
           "d816": 4,
           "bigDay": "Dec 7",
           "bigIn": 2,
@@ -55,10 +75,10 @@
           "open": true,
           "season": "84\"",
           "base": "38\"",
-          "next7": 6,
-          "d816": 6,
+          "next7": 8,
+          "d816": 11,
           "bigDay": "Dec 4",
-          "bigIn": 3,
+          "bigIn": 5,
           "url": "https://www.snowbird.com/the-mountain/mountain-report/current-conditions-weather/"
         },
         {
@@ -67,22 +87,22 @@
           "open": true,
           "season": "83\"",
           "base": "30\"",
-          "next7": 6,
-          "d816": 6,
+          "next7": 8,
+          "d816": 12,
           "bigDay": "Dec 4",
-          "bigIn": 3,
+          "bigIn": 6,
           "url": "https://www.brightonresort.com/conditions"
         },
         {
           "name": "Alta",
           "status": "Open",
           "open": true,
-          "season": "75\"",
-          "base": "36\"",
-          "next7": 6,
-          "d816": 6,
+          "season": "76\"",
+          "base": "37\"",
+          "next7": 8,
+          "d816": 10,
           "bigDay": "Dec 4",
-          "bigIn": 3,
+          "bigIn": 5,
           "url": "https://www.alta.com/weather"
         },
         {
@@ -91,10 +111,10 @@
           "open": true,
           "season": "63\"",
           "base": "27\" (mid)",
-          "next7": 6,
-          "d816": 9,
+          "next7": 7,
+          "d816": 14,
           "bigDay": "Dec 11",
-          "bigIn": 4,
+          "bigIn": 5,
           "url": "https://www.solitudemountain.com/mountain-and-village/conditions-and-maps"
         },
         {
@@ -104,8 +124,8 @@
           "season": "30\"",
           "base": "18\" (mid)",
           "next7": 6,
-          "d816": 8,
-          "bigDay": "Dec 11",
+          "d816": 11,
+          "bigDay": "Dec 4",
           "bigIn": 4,
           "url": "https://www.deervalley.com/explore-the-mountain/mountain-report"
         },
@@ -115,10 +135,10 @@
           "open": true,
           "season": "35\"",
           "base": "21\"",
-          "next7": 4,
-          "d816": 9,
-          "bigDay": "Dec 12",
-          "bigIn": 3,
+          "next7": 6,
+          "d816": 17,
+          "bigDay": "Dec 11",
+          "bigIn": 4,
           "url": "https://www.snowbasin.com/the-mountain/mountain-report/"
         }
       ]
