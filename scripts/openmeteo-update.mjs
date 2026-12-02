@@ -27,6 +27,7 @@ const RESORTS = [  // elev = summit, base = base area (metres, from snow-forecas
   { region: "Utah", name: "Solitude", lat: 40.63, lon: -111.59, elev: 3058, base: 2434, url: "https://www.solitudemountain.com/mountain-and-village/conditions-and-maps" },
   { region: "Utah", name: "Deer Valley", lat: 40.64, lon: -111.48, elev: 2917, base: 2002, url: "https://www.deervalley.com/explore-the-mountain/mountain-report" },
   { region: "Utah", name: "Park City", lat: 40.64, lon: -111.50, elev: 3047, base: 2102, url: "https://www.parkcitymountain.com/the-mountain/mountain-conditions/weather-report.aspx" },
+  { region: "Utah", name: "Woodward Park City", lat: 40.74, lon: -111.57, elev: 2076, base: 1970, url: "https://www.woodwardparkcity.com/" },
   { region: "Utah", name: "Snowbasin", lat: 41.21, lon: -111.85, elev: 2838, base: 1935, url: "https://www.snowbasin.com/the-mountain/mountain-report/" },
 ];
 
