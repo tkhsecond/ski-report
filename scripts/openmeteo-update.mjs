@@ -8,6 +8,7 @@
 //           (NBM for days 1–7, the ensemble's middle estimate for days 8–15), in °F.
 
 import fs from "node:fs/promises";
+import { pathToFileURL } from "node:url";
 
 const OUT = process.env.OUT_FILE || "openmeteo.json";
 const TZ = "auto";            // each resort's own local time, so days split at local midnight
@@ -69,6 +70,33 @@ const pct = (arr, p) => { const s = [...arr].sort((a, b) => a - b); return s[Mat
 const fmtDate = iso => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 const fmtDow = iso => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
 const label = (a, b) => `${fmtDate(a)} – ${fmtDate(b)}`;
+
+// Change in each displayed number since the previous update, compared over the same calendar days.
+// A window is only compared when the previous run covered all of its days (after midnight the
+// windows shift, so some cells skip one update). Returns { short, medium, long, chance }, each
+// { by, was } or null when there is nothing comparable or the change rounds to zero.
+const DELTA_MIN = { snow: 1, chance: 10 };  // smallest change worth an arrow: inches / percentage points
+export function deltaSince(x, old) {
+  const none = { short: null, medium: null, long: null, chance: null };
+  if (!old) return none;
+  const oldMap = Object.fromEntries((old.daily || []).map(d => [d.date, d.in]));
+  const win = (a, b, nowVal) => {
+    const days = x.daily.slice(a, b);
+    if (!days.length || !days.every(d => d.date in oldMap)) return null;
+    const was = Math.round(sum(days.map(d => oldMap[d.date])));
+    const by = nowVal - was;
+    return Math.abs(by) >= DELTA_MIN.snow ? { by, was } : null;
+  };
+  const sameLong = x.long && old.longStart && old.longStart === x.longStart;
+  const cmp = (nowVal, was, min) =>
+    nowVal != null && was != null && Math.abs(nowVal - was) >= min ? { by: nowVal - was, was } : null;
+  return {
+    short: win(0, 3, x.short),
+    medium: win(3, 7, x.medium),
+    long: sameLong ? cmp(x.long.p50, old.p50, DELTA_MIN.snow) : null,
+    chance: sameLong ? cmp(x.long.chanceBig, old.chanceBig, DELTA_MIN.chance) : null,
+  };
+}
 
 async function runTimes() {
   const meta = async (host, model) => {
@@ -163,6 +191,7 @@ async function main() {
         members: totals.length, end: longEnd,
       } : null,
       daily: dts.slice(0, 7).map((dt, k) => ({ date: dt, in: r1(primary[k]) })),
+      longStart: dts[7] ?? null,
       source7: usedFallback ? "NBM + GFS" : "NBM",
       temps: { short: tRange(0, 3), medium: tRange(3, 7), week: tRange(0, 7), long: longTemps },
     };
@@ -173,6 +202,10 @@ async function main() {
   try { prev = JSON.parse(await fs.readFile(OUT, "utf8")); } catch { /* first run */ }
   const now = new Date();
   const history = (prev?.history || []).filter(h => now - new Date(h.updated) < 4 * 86400e3);
+
+  // ---- Per-number change since the previous update (the ▲/▼ indicators) ----
+  const lastRun = history.length ? history[history.length - 1] : null;
+  for (const x of results) x.delta = deltaSince(x, lastRun?.resorts?.[x.name]);
   const target = now.getTime() - 24 * 3600e3;
   const base = history.length
     ? history.reduce((a, b) => Math.abs(new Date(b.updated) - target) < Math.abs(new Date(a.updated) - target) ? b : a)
@@ -232,13 +265,17 @@ async function main() {
     },
     bigThreshold: BIG_IN,
     snowRatio: SNOW_RATIO,
+    deltaSince: lastRun?.updated ?? null,   // time of the update the ▲/▼ indicators compare against
     headline: s.join(" "),
     changes,
     regions: ["East", "Utah"].map(name => ({ name, resorts: results.filter(x => x.region === name) })),
     history: [
       ...history,
       { updated: now.toISOString(),
-        resorts: Object.fromEntries(results.map(x => [x.name, { daily: x.daily, chanceBig: x.long?.chanceBig ?? null }])) },
+        resorts: Object.fromEntries(results.map(x => [x.name, {
+          daily: x.daily, chanceBig: x.long?.chanceBig ?? null,
+          p50: x.long?.p50 ?? null, longStart: x.longStart ?? null,
+        }])) },
     ].slice(-HISTORY_KEEP),
   };
   await fs.writeFile(OUT, JSON.stringify(out, null, 2) + "\n");
@@ -247,4 +284,7 @@ async function main() {
   for (const x of results) console.log(`${x.name.padEnd(12)} d1-3 ${x.short}" ${tr(x.temps.short)}  d4-7 ${x.medium}" ${tr(x.temps.medium)}  d8-15 ${x.long?.p50}" (${x.long?.p10}-${x.long?.p90}, ${x.long?.chanceBig}%) ${tr(x.temps.long)}  ${x.source7}`);
 }
 
-main().catch(e => { console.error(e); process.exit(1); });
+// Run when executed directly (the workflow); importing the file (e.g. to test deltaSince) does nothing.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch(e => { console.error(e); process.exit(1); });
+}
