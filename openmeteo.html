@@ -55,6 +55,8 @@
   .check { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
   .temp { display: block; color: var(--temp); font-size: 12px; margin-top: 2px; }
   .chance { display: inline-block; min-width: 34px; text-align: right; }
+  .dlt { font-size: 11.5px; font-weight: 700; margin-left: 4px; white-space: nowrap; }
+  .dlt.up { color: var(--up); } .dlt.down { color: var(--down); }
   .meter { display: block; height: 4px; border-radius: 2px; background: var(--line); margin-top: 4px; overflow: hidden; }
   .meter i { display: block; height: 100%; background: var(--accent); }
   .notes { font-size: 13px; color: var(--muted); }
@@ -75,6 +77,8 @@
 <script>
 const fmtIn = n => (n === null || n === undefined) ? "—" : `${n}"`;
 const cls = n => n >= 24 ? "huge" : n >= 12 ? "big" : "";
+// ▲/▼ change since the previous update; c = { by, was } or null
+const dlt = (c, unit = '"') => c && c.by ? `<span class="dlt ${c.by > 0 ? "up" : "down"}" title="was ${c.was}${esc(unit)} at the previous update">${c.by > 0 ? "▲" : "▼"}${Math.abs(c.by)}${unit}</span>` : "";
 const fmtT = t => t ? `<span class="temp">${t.lo}° to ${t.hi}°F</span>` : "";
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
@@ -93,7 +97,8 @@ function render(d) {
   const stale = (Date.now() - new Date(d.updated).getTime()) > 9 * 3600e3;
   document.getElementById("meta").innerHTML =
     `<span${stale ? ' class="err"' : ""}>Updated ${esc(et(d.updated))} ET (${ago(d.updated)})</span> · ` +
-    `<span>NBM run ${esc(runShort(d.runs?.nbm))}</span> · <span>ECMWF ensemble run ${esc(runShort(d.runs?.ecmwfEnsemble))} ET</span>`;
+    `<span>NBM run ${esc(runShort(d.runs?.nbm))}</span> · <span>ECMWF ensemble run ${esc(runShort(d.runs?.ecmwfEnsemble))} ET</span>` +
+    (d.deltaSince ? ` · <span>▲▼ vs ${esc(et(d.deltaSince))} update</span>` : "");
 
   let html = `<section class="card headline">${esc(d.headline)}</section>`;
 
@@ -117,13 +122,13 @@ function render(d) {
       html += `<tr>
         <td class="resort"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>
           <span class="check">${esc(x.source7)}</span></td>
-        <td class="num"><span class="${cls(x.short)}">${fmtIn(x.short)}</span>${fmtT(x.temps?.short)}
+        <td class="num"><span class="${cls(x.short)}">${fmtIn(x.short)}</span>${dlt(x.delta?.short)}${fmtT(x.temps?.short)}
           <span class="check">GFS ${fmtIn(x.check.gfsShort)} · EC ${fmtIn(x.check.ecShort)}</span></td>
-        <td class="num"><span class="${cls(x.medium)}">${fmtIn(x.medium)}</span>${fmtT(x.temps?.medium)}
+        <td class="num"><span class="${cls(x.medium)}">${fmtIn(x.medium)}</span>${dlt(x.delta?.medium)}${fmtT(x.temps?.medium)}
           <span class="check">GFS ${fmtIn(x.check.gfsMedium)} · EC ${fmtIn(x.check.ecMedium)}</span></td>
         <td class="num">${x.bigIn ? `${fmtIn(x.bigIn)} <span class="sub">${esc(x.bigDay)}</span>` : "—"}</td>
-        <td class="num">${L ? `<span class="${cls(L.p50)}">${fmtIn(L.p50)}</span><span class="check">range ${L.p10}–${L.p90}"</span>${fmtT(x.temps?.long)}` : "—"}</td>
-        <td class="num">${L ? `<span class="chance">${L.chanceBig}%</span><span class="meter"><i style="width:${Math.max(0, Math.min(100, L.chanceBig))}%"></i></span>` : "—"}</td>
+        <td class="num">${L ? `<span class="${cls(L.p50)}">${fmtIn(L.p50)}</span>${dlt(x.delta?.long)}<span class="check">range ${L.p10}–${L.p90}"</span>${fmtT(x.temps?.long)}` : "—"}</td>
+        <td class="num">${L ? `<span class="chance">${L.chanceBig}%</span>${dlt(x.delta?.chance, "%")}<span class="meter"><i style="width:${Math.max(0, Math.min(100, L.chanceBig))}%"></i></span>` : "—"}</td>
       </tr>`;
     }
     html += `</tbody></table></div></section>`;
@@ -135,6 +140,7 @@ function render(d) {
     <li><b>Days 8–15</b> come from the 51-run European ensemble. "Likely" is the middle run; the range covers 80% of runs. Single-run forecasts this far out swing a lot, so treat these as odds, not amounts.</li>
     <li><span style="color:var(--temp)">Temperatures</span> run from the coldest expected low at the summit to the warmest expected high at the base during each window. Days 8–15 are the ensemble's middle estimate.</li>
     <li>Ensemble snow is converted at ${esc(ratio)}. Totals are summit snowfall for each resort's top elevation.</li>
+    <li><span style="color:var(--up)">▲</span>/<span style="color:var(--down)">▼</span> show how much a number moved since the previous update (about 3 hours earlier), over the same days. No arrow means less than 1" (or 10 points of chance) of change. Right after midnight the day windows shift, so some arrows skip one update.</li>
     <li>Bold = 12"+; highlighted = 24"+. Tap a resort for its official report.</li>
   </ul></section>`;
 
