@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-05T12:24:28.014Z",
+  "updated": "2026-12-05T15:19:47.760Z",
   "runs": {
-    "nbm": "2026-12-05T11:00:00.000Z",
+    "nbm": "2026-12-05T14:00:00.000Z",
     "gfs": "2026-12-05T06:00:00.000Z",
-    "ecmwf": "2026-12-05T00:00:00.000Z",
-    "ecmwfEnsemble": "2026-12-05T00:00:00.000Z"
+    "ecmwf": "2026-12-05T06:00:00.000Z",
+    "ecmwfEnsemble": "2026-12-05T06:00:00.000Z"
   },
   "labels": {
     "short": "Dec 5 – Dec 7",
@@ -16,14 +16,9 @@
     "East": 10,
     "Utah": 12
   },
-  "deltaSince": "2026-12-05T09:19:35.198Z",
-  "headline": "Most snow in the next 7 days: Snowbasin with about 14\", biggest day Sat, Dec 5 (12\"). Temperatures there run 6°F at the summit to 33°F at the base. Models disagree on the size there: NBM 15\", GFS 9\", ECMWF 3\". In the East, Killington 3\" and Tremblant 1\" this week. Days 8–15: best chance of 6\"+ is Tremblant (65%).",
+  "deltaSince": "2026-12-05T12:24:28.014Z",
+  "headline": "Most snow in the next 7 days: Snowbasin with about 16\", biggest day Sat, Dec 5 (13\"). Temperatures there run 5°F at the summit to 35°F at the base. Models disagree on the size there: NBM 16\", GFS 9\", ECMWF 3\". In the East, Killington 3\" and Tremblant 2\" this week. Days 8–15: best chance of 6\"+ is Tremblant (65%).",
   "changes": [
-    {
-      "resort": "Snowbird",
-      "dir": "down",
-      "text": "Dec 5 – Dec 10: 7\" (was 12\")."
-    },
     {
       "resort": "Snowbird",
       "dir": "down",
@@ -32,7 +27,7 @@
     {
       "resort": "Brighton",
       "dir": "down",
-      "text": "Dec 5 – Dec 10: 3\" (was 8\")."
+      "text": "Dec 5 – Dec 10: 3\" (was 7\")."
     },
     {
       "resort": "Brighton",
@@ -42,17 +37,12 @@
     {
       "resort": "Alta",
       "dir": "down",
-      "text": "Dec 5 – Dec 10: 7\" (was 12\")."
-    },
-    {
-      "resort": "Alta",
-      "dir": "down",
       "text": "Chance of 6\"+ in days 8–15 now 25% (was 69%)."
     },
     {
       "resort": "Solitude",
       "dir": "down",
-      "text": "Dec 5 – Dec 10: 6\" (was 11\")."
+      "text": "Dec 5 – Dec 10: 6\" (was 9\")."
     },
     {
       "resort": "Solitude",
@@ -72,7 +62,7 @@
     {
       "resort": "Park City",
       "dir": "down",
-      "text": "Dec 5 – Dec 10: 2\" (was 8\")."
+      "text": "Dec 5 – Dec 10: 2\" (was 7\")."
     },
     {
       "resort": "Park City",
@@ -88,6 +78,11 @@
       "resort": "Woodward Park City",
       "dir": "down",
       "text": "Chance of 6\"+ in days 8–15 now 25% (was 75%)."
+    },
+    {
+      "resort": "Snowbasin",
+      "dir": "up",
+      "text": "Dec 5 – Dec 10: 14\" (was 6\")."
     },
     {
       "resort": "Snowbasin",
@@ -108,7 +103,7 @@
           "medium": 3,
           "next7": 2.7,
           "check": {
-            "gfsShort": 1,
+            "gfsShort": 0,
             "gfsMedium": 3,
             "ecShort": 0,
             "ecMedium": 6
@@ -146,27 +141,27 @@
             },
             {
               "date": "2026-12-10",
-              "in": 1.1
+              "in": 0.7
             },
             {
               "date": "2026-12-11",
-              "in": 1.5
+              "in": 1.9
             }
           ],
           "longStart": "2026-12-12",
           "source7": "NBM",
           "temps": {
             "short": {
-              "lo": 22,
-              "hi": 57
+              "lo": 21,
+              "hi": 56
             },
             "medium": {
               "lo": 20,
-              "hi": 41
+              "hi": 43
             },
             "week": {
               "lo": 20,
-              "hi": 57
+              "hi": 56
             },
             "long": {
               "lo": 5,
@@ -176,14 +171,8 @@
           "delta": {
             "short": null,
             "medium": null,
-            "long": {
-              "by": 2,
-              "was": 3
-            },
-            "chance": {
-              "by": 10,
-              "was": 29
-            }
+            "long": null,
+            "chance": null
           }
         },
         {
@@ -191,17 +180,17 @@
           "name": "Tremblant",
           "url": "https://www.tremblant.ca/mountain-village/mountain-report",
           "elevM": 875,
-          "short": 0,
+          "short": 1,
           "medium": 1,
-          "next7": 1.1,
+          "next7": 1.7,
           "check": {
-            "gfsShort": 1,
+            "gfsShort": 2,
             "gfsMedium": 0,
             "ecShort": 0,
             "ecMedium": 1
           },
-          "bigDay": null,
-          "bigIn": null,
+          "bigDay": "Mon, Dec 7",
+          "bigIn": 1,
           "long": {
             "p10": 2,
             "p50": 7,
@@ -221,7 +210,7 @@
             },
             {
               "date": "2026-12-07",
-              "in": 0.4
+              "in": 0.9
             },
             {
               "date": "2026-12-08",
@@ -233,7 +222,7 @@
             },
             {
               "date": "2026-12-10",
-              "in": 0.2
+              "in": 0.3
             },
             {
               "date": "2026-12-11",
@@ -249,7 +238,7 @@
             },
             "medium": {
               "lo": 16,
-              "hi": 38
+              "hi": 39
             },
             "week": {
               "lo": 16,
@@ -263,14 +252,8 @@
           "delta": {
             "short": null,
             "medium": null,
-            "long": {
-              "by": 2,
-              "was": 5
-            },
-            "chance": {
-              "by": 30,
-              "was": 35
-            }
+            "long": null,
+            "chance": null
           }
         }
       ]
@@ -283,17 +266,17 @@
           "name": "Snowbird",
           "url": "https://www.snowbird.com/the-mountain/mountain-report/current-conditions-weather/",
           "elevM": 3352,
-          "short": 7,
+          "short": 8,
           "medium": 5,
-          "next7": 11.6,
+          "next7": 12.9,
           "check": {
-            "gfsShort": 2,
+            "gfsShort": 3,
             "gfsMedium": 2,
             "ecShort": 3,
             "ecMedium": 0
           },
           "bigDay": "Sat, Dec 5",
-          "bigIn": 6,
+          "bigIn": 8,
           "long": {
             "p10": 1,
             "p50": 3,
@@ -305,7 +288,7 @@
           "daily": [
             {
               "date": "2026-12-05",
-              "in": 6.5
+              "in": 8
             },
             {
               "date": "2026-12-06",
@@ -313,39 +296,39 @@
             },
             {
               "date": "2026-12-07",
-              "in": 0.1
+              "in": 0
             },
             {
               "date": "2026-12-08",
-              "in": 0.1
+              "in": 0
             },
             {
               "date": "2026-12-09",
-              "in": 0.3
+              "in": 0.1
             },
             {
               "date": "2026-12-10",
-              "in": 0.2
+              "in": 0.1
             },
             {
               "date": "2026-12-11",
-              "in": 4.5
+              "in": 4.8
             }
           ],
           "longStart": "2026-12-12",
           "source7": "NBM",
           "temps": {
             "short": {
-              "lo": 10,
+              "lo": 9,
               "hi": 32
             },
             "medium": {
-              "lo": 8,
-              "hi": 39
+              "lo": 7,
+              "hi": 40
             },
             "week": {
-              "lo": 8,
-              "hi": 39
+              "lo": 7,
+              "hi": 40
             },
             "long": {
               "lo": -9,
@@ -353,7 +336,10 @@
             }
           },
           "delta": {
-            "short": null,
+            "short": {
+              "by": 1,
+              "was": 7
+            },
             "medium": null,
             "long": null,
             "chance": null
@@ -364,13 +350,13 @@
           "name": "Brighton",
           "url": "https://www.brightonresort.com/conditions",
           "elevM": 3200,
-          "short": 2,
+          "short": 3,
           "medium": 5,
-          "next7": 6.8,
+          "next7": 7.2,
           "check": {
-            "gfsShort": 1,
+            "gfsShort": 2,
             "gfsMedium": 1,
-            "ecShort": 3,
+            "ecShort": 4,
             "ecMedium": 0
           },
           "bigDay": "Fri, Dec 11",
@@ -386,7 +372,7 @@
           "daily": [
             {
               "date": "2026-12-05",
-              "in": 2.1
+              "in": 2.7
             },
             {
               "date": "2026-12-06",
@@ -402,31 +388,31 @@
             },
             {
               "date": "2026-12-09",
-              "in": 0.3
+              "in": 0.1
             },
             {
               "date": "2026-12-10",
-              "in": 0.2
+              "in": 0.1
             },
             {
               "date": "2026-12-11",
-              "in": 4.1
+              "in": 4.4
             }
           ],
           "longStart": "2026-12-12",
           "source7": "NBM",
           "temps": {
             "short": {
-              "lo": 6,
+              "lo": 5,
               "hi": 25
             },
             "medium": {
               "lo": 4,
-              "hi": 32
+              "hi": 33
             },
             "week": {
               "lo": 4,
-              "hi": 32
+              "hi": 33
             },
             "long": {
               "lo": -9,
@@ -434,12 +420,12 @@
             }
           },
           "delta": {
-            "short": null,
-            "medium": null,
-            "long": {
+            "short": {
               "by": 1,
-              "was": 3
+              "was": 2
             },
+            "medium": null,
+            "long": null,
             "chance": null
           }
         },
@@ -448,17 +434,17 @@
           "name": "Alta",
           "url": "https://www.alta.com/weather",
           "elevM": 3373,
-          "short": 7,
+          "short": 8,
           "medium": 5,
-          "next7": 11.6,
+          "next7": 12.9,
           "check": {
-            "gfsShort": 2,
+            "gfsShort": 3,
             "gfsMedium": 2,
             "ecShort": 3,
             "ecMedium": 0
           },
           "bigDay": "Sat, Dec 5",
-          "bigIn": 6,
+          "bigIn": 8,
           "long": {
             "p10": 1,
             "p50": 3,
@@ -470,7 +456,7 @@
           "daily": [
             {
               "date": "2026-12-05",
-              "in": 6.5
+              "in": 8
             },
             {
               "date": "2026-12-06",
@@ -478,23 +464,23 @@
             },
             {
               "date": "2026-12-07",
-              "in": 0.1
+              "in": 0
             },
             {
               "date": "2026-12-08",
-              "in": 0.1
+              "in": 0
             },
             {
               "date": "2026-12-09",
-              "in": 0.3
+              "in": 0.1
             },
             {
               "date": "2026-12-10",
-              "in": 0.2
+              "in": 0.1
             },
             {
               "date": "2026-12-11",
-              "in": 4.5
+              "in": 4.8
             }
           ],
           "longStart": "2026-12-12",
@@ -506,11 +492,11 @@
             },
             "medium": {
               "lo": 7,
-              "hi": 29
+              "hi": 30
             },
             "week": {
               "lo": 7,
-              "hi": 29
+              "hi": 30
             },
             "long": {
               "lo": -9,
@@ -518,7 +504,10 @@
             }
           },
           "delta": {
-            "short": null,
+            "short": {
+              "by": 1,
+              "was": 7
+            },
             "medium": null,
             "long": null,
             "chance": null
@@ -529,17 +518,17 @@
           "name": "Solitude",
           "url": "https://www.solitudemountain.com/mountain-and-village/conditions-and-maps",
           "elevM": 3058,
-          "short": 5,
+          "short": 6,
           "medium": 5,
-          "next7": 10.4,
+          "next7": 11.1,
           "check": {
-            "gfsShort": 2,
+            "gfsShort": 3,
             "gfsMedium": 1,
             "ecShort": 2,
             "ecMedium": 0
           },
           "bigDay": "Sat, Dec 5",
-          "bigIn": 5,
+          "bigIn": 6,
           "long": {
             "p10": 1,
             "p50": 4,
@@ -551,7 +540,7 @@
           "daily": [
             {
               "date": "2026-12-05",
-              "in": 4.9
+              "in": 5.8
             },
             {
               "date": "2026-12-06",
@@ -559,39 +548,39 @@
             },
             {
               "date": "2026-12-07",
-              "in": 0.1
+              "in": 0
             },
             {
               "date": "2026-12-08",
-              "in": 0.1
+              "in": 0
             },
             {
               "date": "2026-12-09",
-              "in": 0.3
+              "in": 0.1
             },
             {
               "date": "2026-12-10",
-              "in": 0.2
+              "in": 0.1
             },
             {
               "date": "2026-12-11",
-              "in": 4.8
+              "in": 5.1
             }
           ],
           "longStart": "2026-12-12",
           "source7": "NBM",
           "temps": {
             "short": {
-              "lo": 10,
-              "hi": 29
+              "lo": 9,
+              "hi": 30
             },
             "medium": {
               "lo": 7,
-              "hi": 37
+              "hi": 39
             },
             "week": {
               "lo": 7,
-              "hi": 37
+              "hi": 39
             },
             "long": {
               "lo": -10,
@@ -599,7 +588,10 @@
             }
           },
           "delta": {
-            "short": null,
+            "short": {
+              "by": 1,
+              "was": 5
+            },
             "medium": null,
             "long": null,
             "chance": null
@@ -614,88 +606,7 @@
           "medium": 4,
           "next7": 6,
           "check": {
-            "gfsShort": 0,
-            "gfsMedium": 1,
-            "ecShort": 2,
-            "ecMedium": 0
-          },
-          "bigDay": "Fri, Dec 11",
-          "bigIn": 4,
-          "long": {
-            "p10": 1,
-            "p50": 4,
-            "p90": 7,
-            "chanceBig": 25,
-            "members": 51,
-            "end": "2026-12-19"
-          },
-          "daily": [
-            {
-              "date": "2026-12-05",
-              "in": 1.6
-            },
-            {
-              "date": "2026-12-06",
-              "in": 0
-            },
-            {
-              "date": "2026-12-07",
-              "in": 0
-            },
-            {
-              "date": "2026-12-08",
-              "in": 0
-            },
-            {
-              "date": "2026-12-09",
-              "in": 0.3
-            },
-            {
-              "date": "2026-12-10",
-              "in": 0.2
-            },
-            {
-              "date": "2026-12-11",
-              "in": 3.9
-            }
-          ],
-          "longStart": "2026-12-12",
-          "source7": "NBM",
-          "temps": {
-            "short": {
-              "lo": 9,
-              "hi": 30
-            },
-            "medium": {
-              "lo": 8,
-              "hi": 38
-            },
-            "week": {
-              "lo": 8,
-              "hi": 38
-            },
-            "long": {
-              "lo": -9,
-              "hi": 43
-            }
-          },
-          "delta": {
-            "short": null,
-            "medium": null,
-            "long": null,
-            "chance": null
-          }
-        },
-        {
-          "region": "Utah",
-          "name": "Park City",
-          "url": "https://www.parkcitymountain.com/the-mountain/mountain-conditions/weather-report.aspx",
-          "elevM": 3047,
-          "short": 2,
-          "medium": 5,
-          "next7": 6.5,
-          "check": {
-            "gfsShort": 0,
+            "gfsShort": 1,
             "gfsMedium": 1,
             "ecShort": 2,
             "ecMedium": 0
@@ -729,31 +640,112 @@
             },
             {
               "date": "2026-12-09",
-              "in": 0.3
+              "in": 0.1
             },
             {
               "date": "2026-12-10",
-              "in": 0.2
+              "in": 0.1
             },
             {
               "date": "2026-12-11",
-              "in": 4.3
+              "in": 4.1
             }
           ],
           "longStart": "2026-12-12",
           "source7": "NBM",
           "temps": {
             "short": {
-              "lo": 7,
+              "lo": 8,
               "hi": 30
             },
             "medium": {
-              "lo": 6,
-              "hi": 38
+              "lo": 7,
+              "hi": 40
             },
             "week": {
+              "lo": 7,
+              "hi": 40
+            },
+            "long": {
+              "lo": -9,
+              "hi": 43
+            }
+          },
+          "delta": {
+            "short": null,
+            "medium": null,
+            "long": null,
+            "chance": null
+          }
+        },
+        {
+          "region": "Utah",
+          "name": "Park City",
+          "url": "https://www.parkcitymountain.com/the-mountain/mountain-conditions/weather-report.aspx",
+          "elevM": 3047,
+          "short": 2,
+          "medium": 5,
+          "next7": 6.6,
+          "check": {
+            "gfsShort": 1,
+            "gfsMedium": 1,
+            "ecShort": 2,
+            "ecMedium": 0
+          },
+          "bigDay": "Fri, Dec 11",
+          "bigIn": 5,
+          "long": {
+            "p10": 1,
+            "p50": 4,
+            "p90": 7,
+            "chanceBig": 25,
+            "members": 51,
+            "end": "2026-12-19"
+          },
+          "daily": [
+            {
+              "date": "2026-12-05",
+              "in": 1.9
+            },
+            {
+              "date": "2026-12-06",
+              "in": 0
+            },
+            {
+              "date": "2026-12-07",
+              "in": 0
+            },
+            {
+              "date": "2026-12-08",
+              "in": 0
+            },
+            {
+              "date": "2026-12-09",
+              "in": 0.1
+            },
+            {
+              "date": "2026-12-10",
+              "in": 0.1
+            },
+            {
+              "date": "2026-12-11",
+              "in": 4.6
+            }
+          ],
+          "longStart": "2026-12-12",
+          "source7": "NBM",
+          "temps": {
+            "short": {
               "lo": 6,
-              "hi": 38
+              "hi": 30
+            },
+            "medium": {
+              "lo": 5,
+              "hi": 40
+            },
+            "week": {
+              "lo": 5,
+              "hi": 40
             },
             "long": {
               "lo": -10,
@@ -772,17 +764,17 @@
           "name": "Woodward Park City",
           "url": "https://www.woodwardparkcity.com/",
           "elevM": 2076,
-          "short": 2,
-          "medium": 4,
-          "next7": 6.7,
+          "short": 3,
+          "medium": 5,
+          "next7": 7.4,
           "check": {
-            "gfsShort": 1,
+            "gfsShort": 2,
             "gfsMedium": 2,
             "ecShort": 2,
             "ecMedium": 0
           },
           "bigDay": "Fri, Dec 11",
-          "bigIn": 4,
+          "bigIn": 5,
           "long": {
             "p10": 1,
             "p50": 4,
@@ -794,7 +786,7 @@
           "daily": [
             {
               "date": "2026-12-05",
-              "in": 2.2
+              "in": 2.7
             },
             {
               "date": "2026-12-06",
@@ -810,15 +802,15 @@
             },
             {
               "date": "2026-12-09",
-              "in": 0.2
-            },
-            {
-              "date": "2026-12-10",
               "in": 0.1
             },
             {
+              "date": "2026-12-10",
+              "in": 0
+            },
+            {
               "date": "2026-12-11",
-              "in": 4.1
+              "in": 4.6
             }
           ],
           "longStart": "2026-12-12",
@@ -829,12 +821,12 @@
               "hi": 32
             },
             "medium": {
-              "lo": 14,
-              "hi": 40
+              "lo": 13,
+              "hi": 42
             },
             "week": {
-              "lo": 14,
-              "hi": 40
+              "lo": 13,
+              "hi": 42
             },
             "long": {
               "lo": 1,
@@ -843,10 +835,13 @@
           },
           "delta": {
             "short": {
-              "by": -1,
-              "was": 3
+              "by": 1,
+              "was": 2
             },
-            "medium": null,
+            "medium": {
+              "by": 1,
+              "was": 4
+            },
             "long": null,
             "chance": null
           }
@@ -856,9 +851,9 @@
           "name": "Snowbasin",
           "url": "https://www.snowbasin.com/the-mountain/mountain-report/",
           "elevM": 2838,
-          "short": 12,
+          "short": 13,
           "medium": 3,
-          "next7": 14.3,
+          "next7": 16,
           "check": {
             "gfsShort": 8,
             "gfsMedium": 1,
@@ -866,7 +861,7 @@
             "ecMedium": 0
           },
           "bigDay": "Sat, Dec 5",
-          "bigIn": 12,
+          "bigIn": 13,
           "long": {
             "p10": 1,
             "p50": 5,
@@ -878,7 +873,7 @@
           "daily": [
             {
               "date": "2026-12-05",
-              "in": 11.6
+              "in": 13.3
             },
             {
               "date": "2026-12-06",
@@ -894,7 +889,7 @@
             },
             {
               "date": "2026-12-09",
-              "in": 0.2
+              "in": 0.1
             },
             {
               "date": "2026-12-10",
@@ -902,23 +897,23 @@
             },
             {
               "date": "2026-12-11",
-              "in": 2.3
+              "in": 2.5
             }
           ],
           "longStart": "2026-12-12",
           "source7": "NBM",
           "temps": {
             "short": {
-              "lo": 6,
+              "lo": 5,
               "hi": 32
             },
             "medium": {
               "lo": 8,
-              "hi": 33
+              "hi": 35
             },
             "week": {
-              "lo": 6,
-              "hi": 33
+              "lo": 5,
+              "hi": 35
             },
             "long": {
               "lo": -12,
@@ -926,12 +921,12 @@
             }
           },
           "delta": {
-            "short": null,
-            "medium": null,
-            "long": {
+            "short": {
               "by": 1,
-              "was": 4
+              "was": 12
             },
+            "medium": null,
+            "long": null,
             "chance": null
           }
         }
@@ -939,361 +934,6 @@
     }
   ],
   "history": [
-    {
-      "updated": "2026-12-03T09:29:09.598Z",
-      "resorts": {
-        "Killington": {
-          "daily": [
-            {
-              "date": "2026-12-03",
-              "in": 0
-            },
-            {
-              "date": "2026-12-04",
-              "in": 0
-            },
-            {
-              "date": "2026-12-05",
-              "in": 0
-            },
-            {
-              "date": "2026-12-06",
-              "in": 0
-            },
-            {
-              "date": "2026-12-07",
-              "in": 0.4
-            },
-            {
-              "date": "2026-12-08",
-              "in": 0.2
-            },
-            {
-              "date": "2026-12-09",
-              "in": 0
-            }
-          ],
-          "chanceBig": 35,
-          "p50": 3,
-          "longStart": "2026-12-10"
-        },
-        "Tremblant": {
-          "daily": [
-            {
-              "date": "2026-12-03",
-              "in": 0
-            },
-            {
-              "date": "2026-12-04",
-              "in": 0
-            },
-            {
-              "date": "2026-12-05",
-              "in": 0
-            },
-            {
-              "date": "2026-12-06",
-              "in": 0.2
-            },
-            {
-              "date": "2026-12-07",
-              "in": 2
-            },
-            {
-              "date": "2026-12-08",
-              "in": 0.1
-            },
-            {
-              "date": "2026-12-09",
-              "in": 0.1
-            }
-          ],
-          "chanceBig": 18,
-          "p50": 3,
-          "longStart": "2026-12-10"
-        },
-        "Snowbird": {
-          "daily": [
-            {
-              "date": "2026-12-03",
-              "in": 0.2
-            },
-            {
-              "date": "2026-12-04",
-              "in": 19.2
-            },
-            {
-              "date": "2026-12-05",
-              "in": 6.1
-            },
-            {
-              "date": "2026-12-06",
-              "in": 0.3
-            },
-            {
-              "date": "2026-12-07",
-              "in": 0.4
-            },
-            {
-              "date": "2026-12-08",
-              "in": 0.2
-            },
-            {
-              "date": "2026-12-09",
-              "in": 0.9
-            }
-          ],
-          "chanceBig": 80,
-          "p50": 9,
-          "longStart": "2026-12-10"
-        },
-        "Brighton": {
-          "daily": [
-            {
-              "date": "2026-12-03",
-              "in": 0.1
-            },
-            {
-              "date": "2026-12-04",
-              "in": 12.6
-            },
-            {
-              "date": "2026-12-05",
-              "in": 3.6
-            },
-            {
-              "date": "2026-12-06",
-              "in": 0.2
-            },
-            {
-              "date": "2026-12-07",
-              "in": 0.4
-            },
-            {
-              "date": "2026-12-08",
-              "in": 0.1
-            },
-            {
-              "date": "2026-12-09",
-              "in": 0.8
-            }
-          ],
-          "chanceBig": 71,
-          "p50": 9,
-          "longStart": "2026-12-10"
-        },
-        "Alta": {
-          "daily": [
-            {
-              "date": "2026-12-03",
-              "in": 0.2
-            },
-            {
-              "date": "2026-12-04",
-              "in": 19.2
-            },
-            {
-              "date": "2026-12-05",
-              "in": 6.1
-            },
-            {
-              "date": "2026-12-06",
-              "in": 0.3
-            },
-            {
-              "date": "2026-12-07",
-              "in": 0.4
-            },
-            {
-              "date": "2026-12-08",
-              "in": 0.2
-            },
-            {
-              "date": "2026-12-09",
-              "in": 0.9
-            }
-          ],
-          "chanceBig": 80,
-          "p50": 9,
-          "longStart": "2026-12-10"
-        },
-        "Solitude": {
-          "daily": [
-            {
-              "date": "2026-12-03",
-              "in": 0.2
-            },
-            {
-              "date": "2026-12-04",
-              "in": 16.3
-            },
-            {
-              "date": "2026-12-05",
-              "in": 4.4
-            },
-            {
-              "date": "2026-12-06",
-              "in": 0.3
-            },
-            {
-              "date": "2026-12-07",
-              "in": 0.4
-            },
-            {
-              "date": "2026-12-08",
-              "in": 0.1
-            },
-            {
-              "date": "2026-12-09",
-              "in": 0.9
-            }
-          ],
-          "chanceBig": 80,
-          "p50": 9,
-          "longStart": "2026-12-10"
-        },
-        "Deer Valley": {
-          "daily": [
-            {
-              "date": "2026-12-03",
-              "in": 0
-            },
-            {
-              "date": "2026-12-04",
-              "in": 8.2
-            },
-            {
-              "date": "2026-12-05",
-              "in": 3
-            },
-            {
-              "date": "2026-12-06",
-              "in": 0.2
-            },
-            {
-              "date": "2026-12-07",
-              "in": 0.3
-            },
-            {
-              "date": "2026-12-08",
-              "in": 0.1
-            },
-            {
-              "date": "2026-12-09",
-              "in": 0.5
-            }
-          ],
-          "chanceBig": 80,
-          "p50": 9,
-          "longStart": "2026-12-10"
-        },
-        "Park City": {
-          "daily": [
-            {
-              "date": "2026-12-03",
-              "in": 0.1
-            },
-            {
-              "date": "2026-12-04",
-              "in": 10.5
-            },
-            {
-              "date": "2026-12-05",
-              "in": 3.6
-            },
-            {
-              "date": "2026-12-06",
-              "in": 0.2
-            },
-            {
-              "date": "2026-12-07",
-              "in": 0.3
-            },
-            {
-              "date": "2026-12-08",
-              "in": 0.1
-            },
-            {
-              "date": "2026-12-09",
-              "in": 0.7
-            }
-          ],
-          "chanceBig": 80,
-          "p50": 9,
-          "longStart": "2026-12-10"
-        },
-        "Woodward Park City": {
-          "daily": [
-            {
-              "date": "2026-12-03",
-              "in": 0
-            },
-            {
-              "date": "2026-12-04",
-              "in": 4.5
-            },
-            {
-              "date": "2026-12-05",
-              "in": 3.7
-            },
-            {
-              "date": "2026-12-06",
-              "in": 0.1
-            },
-            {
-              "date": "2026-12-07",
-              "in": 0.3
-            },
-            {
-              "date": "2026-12-08",
-              "in": 0
-            },
-            {
-              "date": "2026-12-09",
-              "in": 0.6
-            }
-          ],
-          "chanceBig": 80,
-          "p50": 9,
-          "longStart": "2026-12-10"
-        },
-        "Snowbasin": {
-          "daily": [
-            {
-              "date": "2026-12-03",
-              "in": 0
-            },
-            {
-              "date": "2026-12-04",
-              "in": 10.6
-            },
-            {
-              "date": "2026-12-05",
-              "in": 8.8
-            },
-            {
-              "date": "2026-12-06",
-              "in": 0
-            },
-            {
-              "date": "2026-12-07",
-              "in": 0.3
-            },
-            {
-              "date": "2026-12-08",
-              "in": 0
-            },
-            {
-              "date": "2026-12-09",
-              "in": 0.9
-            }
-          ],
-          "chanceBig": 88,
-          "p50": 12,
-          "longStart": "2026-12-10"
-        }
-      }
-    },
     {
       "updated": "2026-12-03T12:35:09.912Z",
       "resorts": {
@@ -6611,6 +6251,361 @@
             {
               "date": "2026-12-11",
               "in": 2.3
+            }
+          ],
+          "chanceBig": 39,
+          "p50": 5,
+          "longStart": "2026-12-12"
+        }
+      }
+    },
+    {
+      "updated": "2026-12-05T15:19:47.760Z",
+      "resorts": {
+        "Killington": {
+          "daily": [
+            {
+              "date": "2026-12-05",
+              "in": 0
+            },
+            {
+              "date": "2026-12-06",
+              "in": 0
+            },
+            {
+              "date": "2026-12-07",
+              "in": 0
+            },
+            {
+              "date": "2026-12-08",
+              "in": 0
+            },
+            {
+              "date": "2026-12-09",
+              "in": 0
+            },
+            {
+              "date": "2026-12-10",
+              "in": 0.7
+            },
+            {
+              "date": "2026-12-11",
+              "in": 1.9
+            }
+          ],
+          "chanceBig": 39,
+          "p50": 5,
+          "longStart": "2026-12-12"
+        },
+        "Tremblant": {
+          "daily": [
+            {
+              "date": "2026-12-05",
+              "in": 0
+            },
+            {
+              "date": "2026-12-06",
+              "in": 0.1
+            },
+            {
+              "date": "2026-12-07",
+              "in": 0.9
+            },
+            {
+              "date": "2026-12-08",
+              "in": 0
+            },
+            {
+              "date": "2026-12-09",
+              "in": 0
+            },
+            {
+              "date": "2026-12-10",
+              "in": 0.3
+            },
+            {
+              "date": "2026-12-11",
+              "in": 0.4
+            }
+          ],
+          "chanceBig": 65,
+          "p50": 7,
+          "longStart": "2026-12-12"
+        },
+        "Snowbird": {
+          "daily": [
+            {
+              "date": "2026-12-05",
+              "in": 8
+            },
+            {
+              "date": "2026-12-06",
+              "in": 0
+            },
+            {
+              "date": "2026-12-07",
+              "in": 0
+            },
+            {
+              "date": "2026-12-08",
+              "in": 0
+            },
+            {
+              "date": "2026-12-09",
+              "in": 0.1
+            },
+            {
+              "date": "2026-12-10",
+              "in": 0.1
+            },
+            {
+              "date": "2026-12-11",
+              "in": 4.8
+            }
+          ],
+          "chanceBig": 25,
+          "p50": 3,
+          "longStart": "2026-12-12"
+        },
+        "Brighton": {
+          "daily": [
+            {
+              "date": "2026-12-05",
+              "in": 2.7
+            },
+            {
+              "date": "2026-12-06",
+              "in": 0
+            },
+            {
+              "date": "2026-12-07",
+              "in": 0
+            },
+            {
+              "date": "2026-12-08",
+              "in": 0
+            },
+            {
+              "date": "2026-12-09",
+              "in": 0.1
+            },
+            {
+              "date": "2026-12-10",
+              "in": 0.1
+            },
+            {
+              "date": "2026-12-11",
+              "in": 4.4
+            }
+          ],
+          "chanceBig": 33,
+          "p50": 4,
+          "longStart": "2026-12-12"
+        },
+        "Alta": {
+          "daily": [
+            {
+              "date": "2026-12-05",
+              "in": 8
+            },
+            {
+              "date": "2026-12-06",
+              "in": 0
+            },
+            {
+              "date": "2026-12-07",
+              "in": 0
+            },
+            {
+              "date": "2026-12-08",
+              "in": 0
+            },
+            {
+              "date": "2026-12-09",
+              "in": 0.1
+            },
+            {
+              "date": "2026-12-10",
+              "in": 0.1
+            },
+            {
+              "date": "2026-12-11",
+              "in": 4.8
+            }
+          ],
+          "chanceBig": 25,
+          "p50": 3,
+          "longStart": "2026-12-12"
+        },
+        "Solitude": {
+          "daily": [
+            {
+              "date": "2026-12-05",
+              "in": 5.8
+            },
+            {
+              "date": "2026-12-06",
+              "in": 0
+            },
+            {
+              "date": "2026-12-07",
+              "in": 0
+            },
+            {
+              "date": "2026-12-08",
+              "in": 0
+            },
+            {
+              "date": "2026-12-09",
+              "in": 0.1
+            },
+            {
+              "date": "2026-12-10",
+              "in": 0.1
+            },
+            {
+              "date": "2026-12-11",
+              "in": 5.1
+            }
+          ],
+          "chanceBig": 25,
+          "p50": 4,
+          "longStart": "2026-12-12"
+        },
+        "Deer Valley": {
+          "daily": [
+            {
+              "date": "2026-12-05",
+              "in": 1.7
+            },
+            {
+              "date": "2026-12-06",
+              "in": 0
+            },
+            {
+              "date": "2026-12-07",
+              "in": 0
+            },
+            {
+              "date": "2026-12-08",
+              "in": 0
+            },
+            {
+              "date": "2026-12-09",
+              "in": 0.1
+            },
+            {
+              "date": "2026-12-10",
+              "in": 0.1
+            },
+            {
+              "date": "2026-12-11",
+              "in": 4.1
+            }
+          ],
+          "chanceBig": 25,
+          "p50": 4,
+          "longStart": "2026-12-12"
+        },
+        "Park City": {
+          "daily": [
+            {
+              "date": "2026-12-05",
+              "in": 1.9
+            },
+            {
+              "date": "2026-12-06",
+              "in": 0
+            },
+            {
+              "date": "2026-12-07",
+              "in": 0
+            },
+            {
+              "date": "2026-12-08",
+              "in": 0
+            },
+            {
+              "date": "2026-12-09",
+              "in": 0.1
+            },
+            {
+              "date": "2026-12-10",
+              "in": 0.1
+            },
+            {
+              "date": "2026-12-11",
+              "in": 4.6
+            }
+          ],
+          "chanceBig": 25,
+          "p50": 4,
+          "longStart": "2026-12-12"
+        },
+        "Woodward Park City": {
+          "daily": [
+            {
+              "date": "2026-12-05",
+              "in": 2.7
+            },
+            {
+              "date": "2026-12-06",
+              "in": 0
+            },
+            {
+              "date": "2026-12-07",
+              "in": 0
+            },
+            {
+              "date": "2026-12-08",
+              "in": 0
+            },
+            {
+              "date": "2026-12-09",
+              "in": 0.1
+            },
+            {
+              "date": "2026-12-10",
+              "in": 0
+            },
+            {
+              "date": "2026-12-11",
+              "in": 4.6
+            }
+          ],
+          "chanceBig": 25,
+          "p50": 4,
+          "longStart": "2026-12-12"
+        },
+        "Snowbasin": {
+          "daily": [
+            {
+              "date": "2026-12-05",
+              "in": 13.3
+            },
+            {
+              "date": "2026-12-06",
+              "in": 0
+            },
+            {
+              "date": "2026-12-07",
+              "in": 0
+            },
+            {
+              "date": "2026-12-08",
+              "in": 0
+            },
+            {
+              "date": "2026-12-09",
+              "in": 0.1
+            },
+            {
+              "date": "2026-12-10",
+              "in": 0.1
+            },
+            {
+              "date": "2026-12-11",
+              "in": 2.5
             }
           ],
           "chanceBig": 39,
